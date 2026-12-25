@@ -1,2 +1,3 @@
-Maaşım – Vardiya Takip
-GitHub Pages için bu klasördeki dosyaları deponun kök dizinine yükleyin.
+Maaşım – Vardiya Takip güncel sürüm
+
+GitHub Pages deposunun kök dizinine ZIP içindeki dosyaları çıkarıp yükleyin; mevcut index.html, sw.js, manifest.webmanifest ve ikonları değiştirin. Uygulama verileri IndexedDB'de cihazda saklanır; dosyaları güncellemek kayıtları silmez.
