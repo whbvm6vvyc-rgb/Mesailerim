@@ -77,7 +77,7 @@ h2{font-size:21px;margin:0 0 16px;letter-spacing:-.5px}h3{font-size:16px;margin:
 <div class="notice">Başlangıç değerleri 2026 için düzenlenebilir varsayımlardır. Vergi dilimini ve istisna/tavan tutarlarını bordronuzdaki değerlere göre girin. Bu ekran tahmini bordro hesabıdır; işyeri uygulamaları ve mevzuat istisnaları farklılık yaratabilir.</div></div>
 <div class="card"><h2>Resmî tatiller</h2><div class="switchrow"><div><strong>Sabit resmî tatilleri say</strong><div class="smalltext">1 Ocak, 23 Nisan, 1 Mayıs, 19 Mayıs, 15 Temmuz, 30 Ağustos, 29 Ekim</div></div><button class="switch on" id="fixedHolidays" onclick="toggleSetting('fixedHolidays')"></button></div><div class="field"><label>Tarih</label><input class="input" id="holidayDate" type="date"></div><div class="field"><label>Tatil adı</label><input class="input" id="holidayName" placeholder="Örn. Ramazan Bayramı"></div><button class="btn primary full" onclick="addHoliday()">＋ Resmî tatil ekle</button><div id="holidayList" style="margin-top:12px"></div></div>
 <div class="card"><h2>Vardiya ayarları</h2><div class="field"><label>Referans tarih (21 Aralık 2026 = Akşam)</label><input class="input" id="anchorDate" type="date"></div><div class="smalltext">Haftalık sıra: Akşam → Sabah → Gece. Pazar günleri normal tatildir.</div></div>
-<div class="card"><h2>Veri ve yedekleme</h2><div class="smalltext">Tüm kayıtlar bu cihazdaki IndexedDB veritabanında saklanır. Buluta gönderilmez.</div><div class="two" style="margin-top:14px"><button class="btn bluebtn" onclick="exportData()">Yedek indir</button><button class="btn" onclick="document.getElementById('importFile').click()">Yedek yükle</button></div><input type="file" id="importFile" accept="application/json" hidden onchange="importData(event)"><div style="height:10px"></div><button class="btn danger full" onclick="clearRecords()">Tüm manuel mesaileri sil</button></div>
+<div class="card"><h2>Veri ve yedekleme</h2><div class="smalltext">Tüm kayıtlar bu cihazdaki IndexedDB veritabanında saklanır. Buluta gönderilmez.</div><div class="two" style="margin-top:14px"><button class="btn bluebtn" onclick="exportData()">Yedek indir</button><button class="btn" onclick="document.getElementById('importFile').click()">Yedek yükle</button></div><input type="file" id="importFile" accept="application/json" hidden onchange="importData(event)"><div style="height:10px"></div><button class="btn danger full" onclick="clearPersonalData()">Maaş, ikramiye, mesai ve prim bilgilerini sil</button></div>
 <div class="footer">Maaşım · Veriler cihazında saklanır</div>
 </section>
 </div>
@@ -224,7 +224,23 @@ function removeHoliday(date){state.holidays=state.holidays.filter(h=>h.date!==da
 function bindSettings(){let map={gross:'gross',nightRate:'nightRate',bonusAmount:'bonusAmount',sgkRate:'sgkRate',unempRate:'unempRate',stampRate:'stampRate',sgkCeiling:'sgkCeiling',incomeExempt:'incomeExempt',stampExempt:'stampExempt',otherDed:'otherDed',anchorDate:'anchorDate'};Object.entries(map).forEach(([id,k])=>document.getElementById(id).addEventListener('change',e=>{state[k]=(['anchorDate'].includes(id))?e.target.value:Number(e.target.value)||0;save();renderSettings()}))}
 function exportData(){let blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='maasim-yedek-'+iso(new Date())+'.json';a.click();URL.revokeObjectURL(a.href)}
 function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let v=JSON.parse(r.result);if(!v||!Array.isArray(v.records))throw 0;state={...defaults,...v};save();renderSettings();alert('Yedek yüklendi.')}catch(_){alert('Yedek dosyası okunamadı.')}};r.readAsText(f);e.target.value=''}
-function clearRecords(){if(confirm('Tüm manuel mesai kayıtları silinsin mi? Bu işlem geri alınamaz.')){state.records=[];save();renderCalendar();renderDayRecords()}}
+async function clearPersonalData(){
+ if(!confirm('Maaş ve ikramiye tutarları, bütün mesai kayıtları ve geçmiş otomatik prim ödemeleri silinsin mi? Takvim, vardiya döngüsü ve diğer ayarlar korunacak. Bu işlem geri alınamaz.'))return;
+ state.gross=0;
+ state.bonusAmount=0;
+ state.records=[];
+ state.autoPremiumSkips=Array.isArray(state.autoPremiumSkips)?state.autoPremiumSkips:[];
+ const today=new Date();today.setHours(0,0,0,0);
+ const start=parse(state.anchorDate||defaults.anchorDate);start.setHours(0,0,0,0);
+ for(let d=new Date(start);d<=today;d.setDate(d.getDate()+1)){
+  const date=iso(d);
+  if(!state.autoPremiumSkips.includes(date))state.autoPremiumSkips.push(date);
+ }
+ await dbSet();
+ renderAll();
+ renderDayRecords();
+ alert('Maaş ve ikramiye tutarları, tüm mesai kayıtları ve geçmiş otomatik primler silindi. Takvim ve vardiya ayarların korundu.');
+}
 function renderAll(){renderHome();renderCalendar();renderReports();renderSettings()}
 let calMonthEl;
 async function init(){document.getElementById('reportMonthPicker').addEventListener('change',e=>chooseReportMonth(e.target.value));await openDB();state={...defaults,...(await dbGet()||{})};calMonthEl=document.getElementById('calMonth');let today=new Date();selected=today;calMonth=new Date(today.getFullYear(),today.getMonth(),1);bindSettings();renderAll();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});function net(){netDot.classList.toggle('off',!navigator.onLine);netText.textContent=navigator.onLine?'Çevrim içi':'Çevrim dışı'};window.addEventListener('online',net);window.addEventListener('offline',net);net()}
