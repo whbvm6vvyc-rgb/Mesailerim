@@ -1,14 +1,2 @@
-MAAŞIM – VARDİYA TAKİP
-
-Kurulum:
-1) ZIP içeriğini bir HTTPS web alanına veya localhost geliştirme sunucusuna yükleyin.
-2) iPhone Safari ile index.html adresini açın.
-3) Paylaş > Ana Ekrana Ekle seçeneğini kullanın.
-4) İlk açılışta dosyaların önbelleğe alınması için bağlantıyı açık tutun.
-5) Sonraki açılışlarda uygulama çevrim dışı çalışır.
-
-Not:
-- PWA Service Worker güvenlik gereği file:// üzerinden çalışmaz. Bu nedenle PWA kurulumu için HTTPS/localhost gerekir.
-- Veriler IndexedDB'de yalnızca cihazda tutulur. Safari web sitesi verileri temizlenirse yedek JSON dosyasından geri yükleyin.
-- Gerçek iOS ana ekran widget'ı bu web uygulamasından ayrı, native iOS WidgetKit projesi gerektirir.
-- Vergi/istisna/tavan tutarlarını Ayarlar'dan kendi bordronuza göre kontrol edip düzenleyin. Hesaplama tahminidir.
+Maaşım – Vardiya Takip
+GitHub Pages için bu klasördeki dosyaları deponun kök dizinine yükleyin.
