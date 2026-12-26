@@ -77,12 +77,24 @@ h2{font-size:21px;margin:0 0 16px;letter-spacing:-.5px}h3{font-size:16px;margin:
 <div class="notice">Başlangıç değerleri 2026 için düzenlenebilir varsayımlardır. Vergi dilimini ve istisna/tavan tutarlarını bordronuzdaki değerlere göre girin. Bu ekran tahmini bordro hesabıdır; işyeri uygulamaları ve mevzuat istisnaları farklılık yaratabilir.</div></div>
 <div class="card"><h2>Resmî tatiller</h2><div class="switchrow"><div><strong>Sabit resmî tatilleri say</strong><div class="smalltext">1 Ocak, 23 Nisan, 1 Mayıs, 19 Mayıs, 15 Temmuz, 30 Ağustos, 29 Ekim</div></div><button class="switch on" id="fixedHolidays" onclick="toggleSetting('fixedHolidays')"></button></div><div class="field"><label>Tarih</label><input class="input" id="holidayDate" type="date"></div><div class="field"><label>Tatil adı</label><input class="input" id="holidayName" placeholder="Örn. Ramazan Bayramı"></div><button class="btn primary full" onclick="addHoliday()">＋ Resmî tatil ekle</button><div id="holidayList" style="margin-top:12px"></div></div>
 <div class="card"><h2>Vardiya ayarları</h2><div class="field"><label>Referans tarih (21 Aralık 2026 = Akşam)</label><input class="input" id="anchorDate" type="date"></div><div class="smalltext">Haftalık sıra: Akşam → Sabah → Gece. Pazar günleri normal tatildir.</div></div>
-<div class="card"><h2>Veri ve yedekleme</h2><div class="smalltext">Tüm kayıtlar bu cihazdaki IndexedDB veritabanında saklanır. Buluta gönderilmez.</div><div class="two" style="margin-top:14px"><button class="btn bluebtn" onclick="exportData()">Yedek indir</button><button class="btn" onclick="document.getElementById('importFile').click()">Yedek yükle</button></div><input type="file" id="importFile" accept="application/json" hidden onchange="importData(event)"><div style="height:10px"></div><button class="btn danger full" onclick="clearPersonalData()">Maaş, ikramiye, mesai ve prim bilgilerini sil</button></div>
+
+<div class="card"><h2>Bulut hesabı · Supabase</h2>
+<p class="smalltext">Verilerini Supabase hesabınla eşitle. İnternet yokken uygulama bu cihazda çalışmayı sürdürür.</p>
+<div class="field"><label>E-posta</label><input id="cloudEmail" type="email" autocomplete="username" placeholder="E-posta adresin"></div>
+<div class="field"><label>Şifre</label><input id="cloudPassword" type="password" autocomplete="current-password" placeholder="Şifren"></div>
+<div class="two"><button class="btn primary" onclick="cloudLogin()">Giriş yap / Eşitle</button><button class="btn" onclick="cloudLogout()">Çıkış yap</button></div>
+<div id="cloudStatus" class="smalltext">Bulut hesabına henüz bağlanmadı.</div>
+</div>
+<div class="card"><h2>Veri ve yedekleme</h2><div class="smalltext">Tüm kayıtlar bu cihazdaki IndexedDB veritabanında saklanır. Buluta gönderilmez.</div><div class="two" style="margin-top:14px"><button class="btn bluebtn" onclick="exportData()">Yedek indir</button><button class="btn" onclick="document.getElementById('importFile').click()">Yedek yükle</button></div><input type="file" id="importFile" accept="application/json" hidden onchange="importData(event)"><div style="height:10px"></div><div class="smalltext" style="margin:8px 0">Paylaşmadan önce kişisel kazanç bilgilerini temizle. Takvim ve vardiya düzeni korunur.</div><button class="btn danger full" onclick="clearPersonalData()">Maaş, ikramiye, mesai ve prim bilgilerini sil</button></div>
 <div class="footer">Maaşım · Veriler cihazında saklanır</div>
 </section>
 </div>
 <nav class="bottom"><button class="navbtn active" data-screen="home" onclick="go('home',this)"><span class="ico">⌂</span>Ana Sayfa</button><button class="navbtn" data-screen="calendar" onclick="go('calendar',this)"><span class="ico">▦</span>Takvim</button><button class="navbtn" data-screen="reports" onclick="go('reports',this)"><span class="ico">▥</span>Raporlar</button><button class="navbtn" data-screen="settings" onclick="go('settings',this)"><span class="ico">⚙</span>Ayarlar</button></nav>
 <script>
+const SUPABASE_URL='https://fgenxadxrpctlyhgmrwx.supabase.co';
+const SUPABASE_ANON_KEY='sb_publishable_zqzPetVv7TTcXasedLsZ7g_C9FnmjhR';
+const CLOUD_SESSION_KEY='maasim_supabase_session_v1';
+let cloudSession=null, cloudApplying=false, cloudTimer=null, cloudBusy=false;
 const DB='maasim-db', STORE='state'; let state, db, selected=new Date(), calMonth=new Date(new Date().getFullYear(),new Date().getMonth(),1), reportMonth=new Date(new Date().getFullYear(),new Date().getMonth(),1);
 const defaults={gross:71000,taxRate:27,sgkRate:14,unempRate:1,stampRate:.759,sgkCeiling:297270,incomeExempt:5615,stampExempt:250.7,minExempt:true,otherDed:0,nightRate:20,night4:252.5,night8:505,bonusAmount:0,bonusStart:'',autoNight:true,nightAsOvertime:false,fixedHolidays:true,anchorDate:'2026-12-21',records:[],holidays:[],autoPremiumSkips:[]};
 function openDB(){return new Promise((res,rej)=>{let r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore(STORE);r.onsuccess=()=>{db=r.result;res()};r.onerror=()=>rej(r.error)})}
@@ -109,7 +121,58 @@ function removeAutoPremium(date){if(!state.autoPremiumSkips)state.autoPremiumSki
 function bonusForMonth(date){let amount=Math.max(0,Number(state.bonusAmount)||0);if(!amount)return 0;let y=date.getFullYear(),m=date.getMonth();return y>=2026&&(m===5||m===11)?amount:0}
 function monthData(date){let y=date.getFullYear(),m=date.getMonth(),days=new Date(y,m+1,0).getDate(),records=state.records.filter(r=>{let d=parse(r.date);return d.getFullYear()===y&&d.getMonth()===m});let p180=0,p240=0,h180=0,h240=0,pNight=0,hNight=0;records.forEach(r=>{if(r.type==='night'){pNight+=recordPay(r);hNight+=r.hours}else if(isRest(parse(r.date))){p240+=recordPay(r);h240+=r.hours}else{p180+=recordPay(r);h180+=r.hours}});let autoEvening=0,autoEveningDays=0,autoNight=0,autoNightDays=0;for(let i=1;i<=days;i++){let d=new Date(y,m,i),a=autoPremiumInfo(d);if(a){if(a.type==='evening'){autoEvening+=a.amount;autoEveningDays++}else{autoNight+=a.amount;autoNightDays++}}}let auto=autoEvening+autoNight,autoDays=autoEveningDays+autoNightDays,manual=p180+p240+pNight,bonus=bonusForMonth(date),extra=manual+auto+bonus;return {records,p180,p240,h180,h240,pNight,hNight,auto,autoDays,autoEvening,autoEveningDays,autoNight,autoNightDays,bonus,extra,days}}
 function payroll(date){let md=monthData(date),gross=state.gross+md.extra,sgkBase=Math.min(gross,state.sgkCeiling),sgk=sgkBase*state.sgkRate/100,unemp=sgkBase*state.unempRate/100,taxBase=Math.max(0,gross-sgk-unemp),income=Math.max(0,taxBase*state.taxRate/100-(state.minExempt?state.incomeExempt:0)),stamp=Math.max(0,gross*state.stampRate/100-(state.minExempt?state.stampExempt:0)),ded=sgk+unemp+income+stamp+state.otherDed;return {...md,grossTotal:gross,sgk,unemp,taxBase,income,stamp,ded,net:gross-ded}}
-function save(){dbSet();renderAll()}
+function save(){dbSet();renderAll();if(!cloudApplying&&cloudSession)scheduleCloudSave()}
+
+function cloudMessage(m,err=false){const e=document.getElementById('cloudStatus');if(e){e.textContent=m;e.style.color=err?'#ff8b8b':'';}}
+async function cloudAuth(path,body){
+ const r=await fetch(SUPABASE_URL+'/auth/v1/'+path,{method:'POST',headers:{apikey:SUPABASE_ANON_KEY,'Content-Type':'application/json'},body:JSON.stringify(body)});
+ const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.msg||d.message||d.error_description||d.error||'Giriş başarısız.');return d;
+}
+async function cloudRefresh(){
+ try{const d=await cloudAuth('token?grant_type=refresh_token',{refresh_token:cloudSession.refresh_token});cloudSession=d;localStorage.setItem(CLOUD_SESSION_KEY,JSON.stringify(d));return true;}
+ catch(e){cloudSession=null;localStorage.removeItem(CLOUD_SESSION_KEY);return false;}
+}
+async function cloudRequest(path,opt={}){
+ let token=cloudSession&&cloudSession.access_token;if(!token)throw new Error('Önce giriş yap.');
+ const send=()=>fetch(SUPABASE_URL+'/rest/v1/'+path,{...opt,headers:{apikey:SUPABASE_ANON_KEY,Authorization:'Bearer '+token,'Content-Type':'application/json',...(opt.headers||{})}});
+ let r=await send();if(r.status===401&&await cloudRefresh()){token=cloudSession.access_token;r=await send();}
+ const t=await r.text();if(!r.ok)throw new Error(t||'Bulut isteği başarısız: '+r.status);return t?JSON.parse(t):null;
+}
+async function cloudGet(){const a=await cloudRequest('user_app_state?select=state,updated_at&limit=1');return a&&a.length?a[0]:null;}
+async function cloudPut(){
+ if(!cloudSession||!state||cloudApplying)return;if(cloudBusy){scheduleCloudSave();return;}cloudBusy=true;
+ try{await cloudRequest('user_app_state?on_conflict=user_id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({user_id:cloudSession.user.id,state,updated_at:new Date().toISOString()})});cloudMessage('Bulut eşitlemesi tamamlandı.');}
+ catch(e){cloudMessage('Eşitleme yapılamadı: '+e.message,true);}finally{cloudBusy=false;}
+}
+function scheduleCloudSave(){if(cloudTimer)clearTimeout(cloudTimer);cloudTimer=setTimeout(cloudPut,1000);}
+async function cloudLogin(){
+ const email=(document.getElementById('cloudEmail').value||'').trim(),password=document.getElementById('cloudPassword').value||'';
+ if(!email||!password){cloudMessage('E-posta ve şifreni gir.',true);return;}cloudMessage('Giriş yapılıyor…');
+ try{
+  cloudSession=await cloudAuth('token?grant_type=password',{email,password});localStorage.setItem(CLOUD_SESSION_KEY,JSON.stringify(cloudSession));document.getElementById('cloudPassword').value='';
+  const remote=await cloudGet();
+  if(remote&&remote.state&&Object.keys(remote.state).length){
+   if(confirm('Bulutta kayıtlı veri var.\\nTamam: Buluttakini bu cihaza yükle.\\nİptal: Bu cihazdakini buluta kaydet.')){
+    cloudApplying=true;state={...defaults,...remote.state};await dbSet();cloudApplying=false;bindSettings();renderAll();cloudMessage('Bulut verisi yüklendi.');
+   }else{await cloudPut();}
+  }else{await cloudPut();cloudMessage('Hesap bağlandı; bu cihazdaki veriler buluta kaydedildi.');}
+ }catch(e){cloudApplying=false;cloudMessage(e.message,true);}
+}
+function cloudLogout(){cloudSession=null;localStorage.removeItem(CLOUD_SESSION_KEY);if(cloudTimer)clearTimeout(cloudTimer);cloudMessage('Çıkış yapıldı. Bu cihazdaki veriler korunuyor.');}
+async function restoreCloudSession(){
+ try{
+  const raw=localStorage.getItem(CLOUD_SESSION_KEY);if(!raw)return;cloudSession=JSON.parse(raw);
+  if(!cloudSession.access_token||!cloudSession.user||!cloudSession.user.id){cloudLogout();return;}
+  if(cloudSession.expires_at&&cloudSession.expires_at*1000<Date.now()+60000)if(!await cloudRefresh())return;
+  const remote=await cloudGet();
+  if(remote&&remote.state){
+   const localState=await dbGet();
+   if(!localState||!Object.keys(localState).length){cloudApplying=true;state={...defaults,...remote.state};await dbSet();cloudApplying=false;bindSettings();renderAll();cloudMessage('Bulut verisi yüklendi.');}
+   else cloudMessage('Bulut hesabı bağlı. Değişiklikler eşitlenecek.');
+  }else await cloudPut();
+ }catch(e){cloudApplying=false;cloudMessage('Bulut bağlantısı bekleniyor: '+e.message,true);}
+}
+
 function go(id,el){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.navbtn').forEach(x=>x.classList.toggle('active',x.dataset.screen===id));if(id==='calendar')renderCalendar();if(id==='reports')renderReports();window.scrollTo(0,0)}
 function setWidget(mode){let wide=mode==='wide';wideWidget.style.display=wide?'block':'none';compactWidget.style.display=wide?'none':'block';wideBtn.classList.toggle('active',wide);compactBtn.classList.toggle('active',!wide)}
 let calendarChanging=false;
@@ -243,7 +306,7 @@ async function clearPersonalData(){
 }
 function renderAll(){renderHome();renderCalendar();renderReports();renderSettings()}
 let calMonthEl;
-async function init(){document.getElementById('reportMonthPicker').addEventListener('change',e=>chooseReportMonth(e.target.value));await openDB();state={...defaults,...(await dbGet()||{})};calMonthEl=document.getElementById('calMonth');let today=new Date();selected=today;calMonth=new Date(today.getFullYear(),today.getMonth(),1);bindSettings();renderAll();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});function net(){netDot.classList.toggle('off',!navigator.onLine);netText.textContent=navigator.onLine?'Çevrim içi':'Çevrim dışı'};window.addEventListener('online',net);window.addEventListener('offline',net);net()}
+async function init(){document.getElementById('reportMonthPicker').addEventListener('change',e=>chooseReportMonth(e.target.value));await openDB();state={...defaults,...(await dbGet()||{})};calMonthEl=document.getElementById('calMonth');let today=new Date();selected=today;calMonth=new Date(today.getFullYear(),today.getMonth(),1);bindSettings();renderAll();await restoreCloudSession();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});function net(){netDot.classList.toggle('off',!navigator.onLine);netText.textContent=navigator.onLine?'Çevrim içi':'Çevrim dışı'};window.addEventListener('online',net);window.addEventListener('offline',net);net()}
 init();
 </script>
 </body></html>
