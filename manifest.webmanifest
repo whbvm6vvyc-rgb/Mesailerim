@@ -1,15 +1,11 @@
 {
   "name": "Maaşım – Vardiya Takip",
   "short_name": "Maaşım",
-  "description": "Vardiya, mesai, maaş ve prim takip uygulaması",
-  "lang": "tr-TR",
+  "lang": "tr",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#080b1c",
-  "theme_color": "#0b1025",
-  "icons": [
-    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
-  ]
+  "background_color": "#070c20",
+  "theme_color": "#070c20"
 }

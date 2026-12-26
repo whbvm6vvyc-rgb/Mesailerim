@@ -1,0 +1,19 @@
+MAAŞIM – GITHUB PAGES PAKETİ
+
+YÜKLEME
+1. ZIP dosyasını aç.
+2. İçindeki dört dosyayı GitHub deponun ana (root) klasörüne yükle:
+   - index.html
+   - manifest.webmanifest
+   - sw.js
+   - KURULUM.txt
+3. GitHub'da eski index.html dosyasını yenisiyle değiştir.
+4. Commit changes yap ve GitHub Pages bağlantını yenile.
+
+ÖNEMLİ
+- index.html ana uygulama dosyasıdır. Dosya adı index.html kalmalı.
+- Supabase bağlantısı uygulamanın Ayarlar bölümündeki Bulut hesabı alanındadır.
+- İlk bağlantıda cihaz verisini buluta göndermek veya buluttaki veriyi cihaza almak için seçim sorulur.
+- Şifre GitHub dosyasına yazılmaz; giriş sırasında Supabase Auth'a gönderilir.
+- Bu paket, mevcut uygulamanın yerel IndexedDB kayıtlarını silmez.
+- Güncellemeden sonra eski sürüm görünürse Safari'de sayfayı tamamen kapatıp tekrar açın; gerekirse ana ekrana eklenmiş uygulamayı da kapatıp açın.
