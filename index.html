@@ -8,6 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Maaşım">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Maaşım – Vardiya Takip</title>
 <style>
 :root{--bg:#070c20;--panel:#10172f;--panel2:#0b1229;--line:#27314c;--muted:#9da9c3;--white:#f4f6ff;--green:#70ff83;--purple:#8d52f5;--blue:#087be9;--red:#ff7285;--cyan:#58d8f5;--orange:#ffb04d;--shadow:0 18px 55px #0005}
@@ -85,7 +86,7 @@ h2{font-size:21px;margin:0 0 16px;letter-spacing:-.5px}h3{font-size:16px;margin:
 <div class="two"><button class="btn primary" onclick="cloudLogin()">Giriş yap / Eşitle</button><button class="btn" onclick="cloudLogout()">Çıkış yap</button></div>
 <div id="cloudStatus" class="smalltext">Bulut hesabına henüz bağlanmadı.</div>
 </div>
-<div class="card"><h2>Veri ve yedekleme</h2><div class="smalltext">Tüm kayıtlar bu cihazdaki IndexedDB veritabanında saklanır. Buluta gönderilmez.</div><div class="two" style="margin-top:14px"><button class="btn bluebtn" onclick="exportData()">Cihaza Yedekle</button><button class="btn" onclick="document.getElementById('importFile').click()">Yedek yükle</button></div><input type="file" id="importFile" accept="application/json" hidden onchange="importData(event)"><div style="height:10px"></div><div class="smalltext" style="margin:8px 0">Paylaşmadan önce kişisel kazanç bilgilerini temizle. Takvim ve vardiya düzeni korunur.</div><button class="btn danger full" onclick="clearPersonalData()">Maaş, ikramiye, mesai ve prim bilgilerini sil</button></div>
+<div class="card"><h2>Veri ve yedekleme</h2><div class="smalltext">Tüm kayıtlar bu cihazdaki IndexedDB veritabanında saklanır. Buluta gönderilmez.</div><div class="two" style="margin-top:14px"><button class="btn bluebtn" onclick="exportData()">Yedek indir</button><button class="btn" onclick="document.getElementById('importFile').click()">Yedek yükle</button></div><input type="file" id="importFile" accept="application/json" hidden onchange="importData(event)"><div style="height:10px"></div><div class="smalltext" style="margin:8px 0">Paylaşmadan önce kişisel kazanç bilgilerini temizle. Takvim ve vardiya düzeni korunur.</div><button class="btn danger full" onclick="clearPersonalData()">Maaş, ikramiye, mesai ve prim bilgilerini sil</button></div>
 <div class="footer">Maaşım · Veriler cihazında saklanır</div>
 </section>
 </div>
@@ -93,10 +94,10 @@ h2{font-size:21px;margin:0 0 16px;letter-spacing:-.5px}h3{font-size:16px;margin:
 <script>
 const SUPABASE_URL='https://fgenxadxrpctlyhgmrwx.supabase.co';
 const SUPABASE_ANON_KEY='sb_publishable_zqzPetVv7TTcXasedLsZ7g_C9FnmjhR';
-const CLOUD_SESSION_KEY='maasim_supabase_session_v1';
+const CLOUD_SESSION_KEY='maasim_supabase_session_clean_20261227';
 let cloudSession=null, cloudApplying=false, cloudTimer=null, cloudBusy=false;
-const DB='maasim-db', STORE='state'; let state, db, selected=new Date(), calMonth=new Date(new Date().getFullYear(),new Date().getMonth(),1), reportMonth=new Date(new Date().getFullYear(),new Date().getMonth(),1);
-const defaults={gross:71000,taxRate:27,sgkRate:14,unempRate:1,stampRate:.759,sgkCeiling:297270,incomeExempt:5615,stampExempt:250.7,minExempt:true,otherDed:0,nightRate:20,night4:252.5,night8:505,bonusAmount:0,bonusStart:'',autoNight:true,nightAsOvertime:false,fixedHolidays:true,anchorDate:'2026-12-21',records:[],holidays:[],autoPremiumSkips:[]};
+const DB='maasim-db-clean-20261227', STORE='state'; let state, db, selected=new Date(), calMonth=new Date(new Date().getFullYear(),new Date().getMonth(),1), reportMonth=new Date(new Date().getFullYear(),new Date().getMonth(),1);
+const defaults={gross:0,taxRate:0,sgkRate:14,unempRate:1,stampRate:.759,sgkCeiling:297270,incomeExempt:5615,stampExempt:250.7,minExempt:true,otherDed:0,nightRate:0,night4:0,night8:0,bonusAmount:0,bonusStart:'',autoNight:true,nightAsOvertime:false,fixedHolidays:true,anchorDate:'2026-12-21',records:[],holidays:[],autoPremiumSkips:[]};
 function openDB(){return new Promise((res,rej)=>{let r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore(STORE);r.onsuccess=()=>{db=r.result;res()};r.onerror=()=>rej(r.error)})}
 function dbGet(){return new Promise(res=>{let r=db.transaction(STORE).objectStore(STORE).get('app');r.onsuccess=()=>res(r.result||null);r.onerror=()=>res(null)})}
 function dbSet(){return new Promise(res=>{let t=db.transaction(STORE,'readwrite');t.objectStore(STORE).put(state,'app');t.oncomplete=()=>res();t.onerror=()=>res()})}
@@ -138,7 +139,7 @@ async function cloudRequest(path,opt={}){
  let r=await send();if(r.status===401&&await cloudRefresh()){token=cloudSession.access_token;r=await send();}
  const t=await r.text();if(!r.ok)throw new Error(t||'Bulut isteği başarısız: '+r.status);return t?JSON.parse(t):null;
 }
-async function cloudGet(){const a=await cloudRequest('user_app_state?select=state,updated_at&limit=1');return a&&a.length?a[0]:null;}
+async function cloudGet(){if(!cloudSession||!cloudSession.user||!cloudSession.user.id)throw new Error('Önce kendi hesabınla giriş yap.');const a=await cloudRequest('user_app_state?user_id=eq.'+encodeURIComponent(cloudSession.user.id)+'&select=state,updated_at&limit=1');return a&&a.length?a[0]:null;}
 async function cloudPut(){
  if(!cloudSession||!state||cloudApplying)return;if(cloudBusy){scheduleCloudSave();return;}cloudBusy=true;
  try{await cloudRequest('user_app_state?on_conflict=user_id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({user_id:cloudSession.user.id,state,updated_at:new Date().toISOString()})});cloudMessage('Bulut eşitlemesi tamamlandı.');}
