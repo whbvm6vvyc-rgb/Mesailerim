@@ -285,7 +285,28 @@ function addHoliday(){let date=holidayDate.value,name=holidayName.value.trim()||
 function renderHolidays(){holidayList.innerHTML=state.holidays.length?state.holidays.sort((a,b)=>a.date.localeCompare(b.date)).map(h=>`<div class="lineitem"><div style="flex:1"><strong>${h.name}</strong><div class="smalltext">${parse(h.date).toLocaleDateString('tr-TR')}</div></div><button class="btn danger" onclick="removeHoliday('${h.date}')">Sil</button></div>`).join(''):'<div class="empty">Henüz ek özel tatil yok.</div>'}
 function removeHoliday(date){state.holidays=state.holidays.filter(h=>h.date!==date);save();renderSettings();renderCalendar()}
 function bindSettings(){let map={gross:'gross',nightRate:'nightRate',bonusAmount:'bonusAmount',sgkRate:'sgkRate',unempRate:'unempRate',stampRate:'stampRate',sgkCeiling:'sgkCeiling',incomeExempt:'incomeExempt',stampExempt:'stampExempt',otherDed:'otherDed',anchorDate:'anchorDate'};Object.entries(map).forEach(([id,k])=>document.getElementById(id).addEventListener('change',e=>{state[k]=(['anchorDate'].includes(id))?e.target.value:Number(e.target.value)||0;save();renderSettings()}))}
-function exportData(){let blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='maasim-yedek-'+iso(new Date())+'.json';a.click();URL.revokeObjectURL(a.href)}
+async function exportData(){
+ const fileName='maasim-yedek-'+iso(new Date())+'.json';
+ const json=JSON.stringify(state,null,2);
+ const file=new File([json],fileName,{type:'application/json'});
+ try{
+  if(navigator.share && navigator.canShare && navigator.canShare({files:[file]})){
+   await navigator.share({files:[file],title:'Maaşım yedeği',text:'Maaşım uygulamasının veri yedeği'});
+   return;
+  }
+ }catch(err){
+  if(err && err.name==='AbortError')return;
+  console.warn('Paylaşım menüsü açılamadı:',err);
+ }
+ // Dosya paylaşımı desteklenmiyorsa tarayıcının indirme yöntemine geri dön.
+ const blob=new Blob([json],{type:'application/json'});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement('a');
+ a.href=url;a.download=fileName;a.style.display='none';
+ document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1500);
+ alert('Yedek dosyası indirilmeye hazır. iPhone indirme ekranından Dosyalar’a kaydedebilirsin.');
+}
 function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let v=JSON.parse(r.result);if(!v||!Array.isArray(v.records))throw 0;state={...defaults,...v};save();renderSettings();alert('Yedek yüklendi.')}catch(_){alert('Yedek dosyası okunamadı.')}};r.readAsText(f);e.target.value=''}
 async function clearPersonalData(){
  if(!confirm('Maaş ve ikramiye tutarları, bütün mesai kayıtları ve geçmiş otomatik prim ödemeleri silinsin mi? Takvim, vardiya döngüsü ve diğer ayarlar korunacak. Bu işlem geri alınamaz.'))return;
