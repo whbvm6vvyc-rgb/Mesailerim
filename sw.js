@@ -1,4 +1,4 @@
-const CACHE_NAME = 'maasim-clean-20261227-v1';
+const CACHE_NAME = 'maasim-brut-net-20261228-v3';
 const APP_FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 self.addEventListener('install', event => {
   event.waitUntil((async () => {

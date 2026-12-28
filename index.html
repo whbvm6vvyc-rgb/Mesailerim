@@ -23,6 +23,40 @@ h2{font-size:21px;margin:0 0 16px;letter-spacing:-.5px}h3{font-size:16px;margin:
 .tag.evening{background:#49351e;color:#ffc06d;border:1px solid #98672f}
 .tag.night{background:#38244f;color:#d0a5ff;border:1px solid #7549a6}.day .earned{font-size:clamp(6px,1.8vw,8px);line-height:1.15;color:var(--green);font-weight:800;white-space:nowrap;max-width:100%;overflow:hidden;letter-spacing:-.35px}.otdot{position:absolute;right:7px;top:7px;width:6px;height:6px;background:var(--green);border-radius:50%}#calendar{overflow-x:clip;touch-action:pan-y}#calendar .calendar-head,#calendar .card{min-width:0;max-width:100%}#calendar .card{overflow:hidden}.month-strip{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;flex:1;min-width:0;text-align:center}.month-neighbor{font-size:13px;font-weight:700;color:#53617f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.month-neighbor:first-child{text-align:right}.month-neighbor:last-child{text-align:left}.month-current{font-size:23px;font-weight:850;white-space:nowrap}#calendarViewport{width:100%;overflow:hidden;touch-action:pan-y;position:relative;border-radius:18px;overscroll-behavior-x:contain;contain:paint}.calendar-track{display:flex;width:300%;transform:translate3d(var(--calendar-offset,-100%),0,0);will-change:transform;transition:transform .42s cubic-bezier(.22,.75,.18,1)}.calendar-track.dragging{transition:none}.calendar-panel{flex:0 0 33.333333%;width:33.333333%;min-width:0}.calendar-panel .cal{width:100%;min-width:0;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.calendar-panel .day{min-width:0}.day.outside{background:transparent;border-color:transparent;opacity:.22;filter:saturate(.45)}.day.outside .num{color:#78839c}.day.outside .mark,.day.outside .earned,.day.outside .otdot{opacity:0}@media(prefers-reduced-motion:reduce){.calendar-track{transition-duration:.01ms}}.legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px;color:var(--muted);font-size:11px}.legend span{display:flex;align-items:center;gap:5px}.legend i{width:15px;height:6px;border-radius:6px;display:inline-block}.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px}.quick .btn{border-radius:22px;min-height:75px;text-align:left;padding:13px}.quick .btn strong{display:block;font-size:17px}.quick .btn small{display:block;margin-top:5px;opacity:.9}.daytitle{font-size:20px;font-weight:800}.tag{font-size:11px;border-radius:30px;padding:7px 10px;background:#262e51;color:#cbd6f4}.tag.holiday{background:#462235;color:#ff9eaf}.tag.morning{background:#15374b;color:#6cdef8}.tag.evening{background:#49351e;color:#ffc06d}.tag.night{background:#38244f;color:#c99aff}.empty{text-align:center;color:var(--muted);padding:22px 8px;background:#0a1128;border-radius:18px}.chart{display:flex;align-items:end;gap:6px;height:125px;padding:12px 4px 0}.chartcol{flex:1;text-align:center;min-width:0}.chartbar{background:linear-gradient(#7d65ff,#1687ed);border-radius:7px 7px 2px 2px;min-height:3px}.chartcol small{font-size:9px;color:var(--muted)}.seg{display:flex;gap:6px;background:#080f25;padding:5px;border-radius:17px}.seg button{flex:1;background:transparent;padding:10px 4px;border-radius:13px;color:var(--muted);font-size:12px}.seg button.active{background:#29315e;color:var(--green)}.notice{padding:14px;border-radius:17px;background:#090f25;color:#aab5ce;font-size:12px;line-height:1.5;margin-top:14px}.smalltext{font-size:12px;color:var(--muted);line-height:1.45}.footer{text-align:center;color:#6f7b99;font-size:10px;margin:22px 0}
 @media(min-width:600px){.wrap{padding:26px}.day{min-height:95px}.day .earned{font-size:11px}.bottom{bottom:0}}
+
+
+/* Minimal compact annual payroll rows */
+#annualPayroll{font-size:12px}
+#annualPayroll h2{font-size:16px!important}
+#annualPayroll .card{padding:10px!important;margin:7px 0!important;border-radius:12px}
+#annualPayroll .amount{font-size:23px!important;line-height:1.15}
+#annualPayroll .smalltext{font-size:10px;line-height:1.3}
+#annualPayroll .mini{padding:6px!important;min-width:0}
+#annualPayroll .mini small{font-size:9px}
+#annualPayroll .mini strong{font-size:11px}
+#annualPayroll .tax-inline{display:flex;gap:4px;overflow-x:auto;white-space:nowrap;margin-top:5px}
+#annualPayroll .tax-inline span{font-size:9px;padding:3px 5px;border-radius:5px;background:rgba(255,255,255,.06)}
+#annualPayroll .annual-list-head,#annualPayroll .annual-row>summary{display:grid;grid-template-columns:62px minmax(0,1fr) minmax(0,1fr) 13px;align-items:center;gap:6px}
+#annualPayroll .annual-list-head{padding:7px 8px;color:var(--muted,#9aa6c5);font-size:9px;font-weight:700;border-bottom:1px solid rgba(255,255,255,.15)}
+#annualPayroll .annual-row{border-bottom:1px solid rgba(255,255,255,.10)}
+#annualPayroll .annual-row>summary{list-style:none;cursor:pointer;padding:9px 8px;min-height:37px}
+#annualPayroll .annual-row>summary::-webkit-details-marker{display:none}
+#annualPayroll .annual-period{font-size:11px;font-weight:700;text-transform:capitalize}
+#annualPayroll .annual-gross{font-size:10px;color:var(--muted,#aab4cf);text-align:right}
+#annualPayroll .annual-net{font-size:11px;text-align:right;color:var(--green,#65f58b)}
+#annualPayroll .annual-chevron{text-align:right;font-size:13px;opacity:.65;transition:transform .15s}
+#annualPayroll .annual-row[open] .annual-chevron{transform:rotate(180deg)}
+#annualPayroll .annual-expanded{padding:7px 8px 10px;background:rgba(255,255,255,.025);border-top:1px solid rgba(255,255,255,.08)}
+#annualPayroll .annual-fields{display:grid;grid-template-columns:1fr 1fr;gap:5px 8px}
+#annualPayroll .annual-fields label{display:block;margin:3px 0 2px!important;font-size:9px!important}
+#annualPayroll .annual-fields .input{height:31px!important;min-height:31px!important;padding:4px 7px!important;font-size:11px!important}
+#annualPayroll .annual-read{height:31px;padding:7px;border-radius:8px;background:rgba(255,255,255,.05);font-size:10px}
+#annualPayroll .annual-breakdown{display:flex;flex-wrap:wrap;gap:4px 9px;margin-top:7px;font-size:9px;color:var(--muted,#aab4cf)}
+#annualPayroll .annual-subline{display:flex;justify-content:space-between;gap:8px;margin-top:6px;font-size:9px;color:var(--muted,#aab4cf)}
+#annualPayroll .annual-subline b{color:var(--text,#fff);font-weight:600}
+#annualPayroll .annual-compare{margin-top:8px;border-top:1px solid rgba(255,255,255,.08);padding-top:6px}
+#annualPayroll .annual-compare>summary{font-size:10px;list-style:none;cursor:pointer;display:flex;justify-content:space-between}
+#annualPayroll .annual-compare>summary::-webkit-details-marker{display:none}
 </style>
 </head>
 <body>
@@ -55,7 +89,7 @@ h2{font-size:21px;margin:0 0 16px;letter-spacing:-.5px}h3{font-size:16px;margin:
 </section>
 
 <section class="screen" id="reports">
-<div class="row" style="align-items:center;flex-wrap:wrap"><div><div class="eyebrow">KAZANÇ ANALİZİ</div><h2 style="margin-top:5px">Raporlar</h2></div><div class="row" style="gap:7px"><button class="btn" aria-label="Önceki ay" onclick="setReportMonth(-1)">‹</button><input id="reportMonthPicker" class="input small" type="month" aria-label="Rapor ayı seç" style="width:155px;min-height:42px;padding:8px"><button class="btn" aria-label="Sonraki ay" onclick="setReportMonth(1)">›</button><button class="btn" onclick="setReportMonth(0)">Bu ay</button></div></div>
+<div class="row" style="align-items:center;flex-wrap:wrap"><div><div class="eyebrow">KAZANÇ ANALİZİ</div><h2 style="margin-top:5px">Raporlar</h2></div><div class="row" style="gap:7px"><button class="btn primary" onclick="go('annualPayroll')">2026 Yıllık Bordro ↗</button><button class="btn" aria-label="Önceki ay"  onclick="setReportMonth(-1)">‹</button><input id="reportMonthPicker" class="input small" type="month" aria-label="Rapor ayı seç" style="width:155px;min-height:42px;padding:8px"><button class="btn" aria-label="Sonraki ay" onclick="setReportMonth(1)">›</button><button class="btn" onclick="setReportMonth(0)">Bu ay</button></div></div>
 <div class="card"><div class="smalltext">TAHMİNİ NET KAZANÇ</div><div class="amount green" id="reportNet">₺0</div><div class="two"><div class="mini"><small>Brüt toplam</small><strong id="reportGross">₺0</strong></div><div class="mini"><small>Toplam kesinti</small><strong id="reportDed">₺0</strong></div></div></div>
 <div class="card"><h2>Mesai dökümü</h2><div class="lineitem"><i class="bar" style="background:#347ff0"></i><div style="flex:1"><strong>%180 mesai</strong><div class="smalltext" id="rep180h">Hafta içi ve cumartesi · 0 saat</div></div><strong id="rep180">₺0</strong></div>
 <div class="lineitem"><i class="bar" style="background:#8d52f5"></i><div style="flex:1"><strong>%240 mesai</strong><div class="smalltext" id="rep240h">Pazar ve resmî tatil · 0 saat</div></div><strong id="rep240">₺0</strong></div>
@@ -66,6 +100,14 @@ h2{font-size:21px;margin:0 0 16px;letter-spacing:-.5px}h3{font-size:16px;margin:
 <div class="card"><h2>Bordro kesintileri</h2><div id="deductionBreakdown"></div></div>
 </section>
 
+
+<section class="screen" id="annualPayroll">
+<div class="row" style="align-items:center;gap:10px"><button class="btn" onclick="go('reports')">‹ Raporlar</button><div><div class="eyebrow">BRÜTTEN NETE</div><h2 style="margin:4px 0 0">2026 Yıllık Bordro</h2></div></div>
+<div class="card"><div class="smalltext">2026 TAHMİNİ YILLIK NET</div><div class="amount green" id="annualNet">₺0</div><div class="two"><div class="mini"><small>Yıllık brüt toplam</small><strong id="annualGross">₺0</strong></div><div class="mini"><small>Toplam kesinti</small><strong id="annualDed">₺0</strong></div></div><div class="divider"></div><div class="two"><div class="mini"><small>Yıl sonu kümülatif vergi matrahı</small><strong id="annualBase">₺0</strong></div><div class="mini"><small>Aralık vergi dilimi</small><strong id="annualBracket">%15</strong></div></div></div>
+<div class="card"><h2>2026 gelir vergisi tarifesi</h2><div class="smalltext">Ücret gelirleri için kümülatif matrah üzerinden artan oranlı hesaplanır. Üst dilime yalnızca sınırı aşan tutar girer.</div><div id="annualTaxTable" class="smalltext" style="margin-top:12px"></div></div>
+<div class="card"><h2>Aylık bordro</h2><div class="smalltext">Brüt maaş başlangıçta Ayarlar’daki tutardan alınır. İstersen her ay ayrı değiştirebilirsin. Mesai, otomatik vardiya primleri ve haziran/aralık ikramiyesi mevcut kayıtlardan otomatik eklenir.</div><div id="annualMonths"></div></div>
+<div class="card"><h2>Bordro karşılaştırması</h2><div class="smalltext">Aylık kartlarda gerçek bordrodaki net ve kesinti tutarlarını girerek tahminle farkı görebilirsin. Boş bıraktığın alanlar karşılaştırmaya katılmaz.</div></div>
+</section>
 <section class="screen" id="settings">
 <div class="eyebrow">KİŞİSELLEŞTİR</div><h2 style="margin-top:5px">Ayarlar</h2>
 <div class="card"><h2>Maaş</h2><div class="field"><label>Aylık brüt maaş</label><div class="unitwrap"><input class="input" id="gross" type="number" min="0" step="0.01"><span class="unit">TL</span></div></div><div class="three"><div class="ratechip">Saatlik (÷225)<strong id="hourRate">₺0</strong></div><div class="ratechip">%180 saat<strong id="rate180">₺0</strong></div><div class="ratechip">%240 saat<strong id="rate240">₺0</strong></div></div></div>
@@ -97,7 +139,7 @@ const SUPABASE_ANON_KEY='sb_publishable_zqzPetVv7TTcXasedLsZ7g_C9FnmjhR';
 const CLOUD_SESSION_KEY='maasim_supabase_session_clean_20261227';
 let cloudSession=null, cloudApplying=false, cloudTimer=null, cloudBusy=false;
 const DB='maasim-db-clean-20261227', STORE='state'; let state, db, selected=new Date(), calMonth=new Date(new Date().getFullYear(),new Date().getMonth(),1), reportMonth=new Date(new Date().getFullYear(),new Date().getMonth(),1);
-const defaults={gross:0,taxRate:0,sgkRate:14,unempRate:1,stampRate:.759,sgkCeiling:297270,incomeExempt:5615,stampExempt:250.7,minExempt:true,otherDed:0,nightRate:0,night4:0,night8:0,bonusAmount:0,bonusStart:'',autoNight:true,nightAsOvertime:false,fixedHolidays:true,anchorDate:'2026-12-21',records:[],holidays:[],autoPremiumSkips:[]};
+const defaults={gross:0,taxRate:0,sgkRate:14,unempRate:1,stampRate:.759,sgkCeiling:297270,incomeExempt:5615,stampExempt:250.7,minExempt:true,otherDed:0,nightRate:0,night4:0,night8:0,bonusAmount:0,bonusStart:'',autoNight:true,nightAsOvertime:false,fixedHolidays:true,anchorDate:'2026-12-21',records:[],holidays:[],autoPremiumSkips:[],payrollMonths:{}};
 function openDB(){return new Promise((res,rej)=>{let r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore(STORE);r.onsuccess=()=>{db=r.result;res()};r.onerror=()=>rej(r.error)})}
 function dbGet(){return new Promise(res=>{let r=db.transaction(STORE).objectStore(STORE).get('app');r.onsuccess=()=>res(r.result||null);r.onerror=()=>res(null)})}
 function dbSet(){return new Promise(res=>{let t=db.transaction(STORE,'readwrite');t.objectStore(STORE).put(state,'app');t.oncomplete=()=>res();t.onerror=()=>res()})}
@@ -122,6 +164,72 @@ function removeAutoPremium(date){if(!state.autoPremiumSkips)state.autoPremiumSki
 function bonusForMonth(date){let amount=Math.max(0,Number(state.bonusAmount)||0);if(!amount)return 0;let y=date.getFullYear(),m=date.getMonth();return y>=2026&&(m===5||m===11)?amount:0}
 function monthData(date){let y=date.getFullYear(),m=date.getMonth(),days=new Date(y,m+1,0).getDate(),records=state.records.filter(r=>{let d=parse(r.date);return d.getFullYear()===y&&d.getMonth()===m});let p180=0,p240=0,h180=0,h240=0,pNight=0,hNight=0;records.forEach(r=>{if(r.type==='night'){pNight+=recordPay(r);hNight+=r.hours}else if(isRest(parse(r.date))){p240+=recordPay(r);h240+=r.hours}else{p180+=recordPay(r);h180+=r.hours}});let autoEvening=0,autoEveningDays=0,autoNight=0,autoNightDays=0;for(let i=1;i<=days;i++){let d=new Date(y,m,i),a=autoPremiumInfo(d);if(a){if(a.type==='evening'){autoEvening+=a.amount;autoEveningDays++}else{autoNight+=a.amount;autoNightDays++}}}let auto=autoEvening+autoNight,autoDays=autoEveningDays+autoNightDays,manual=p180+p240+pNight,bonus=bonusForMonth(date),extra=manual+auto+bonus;return {records,p180,p240,h180,h240,pNight,hNight,auto,autoDays,autoEvening,autoEveningDays,autoNight,autoNightDays,bonus,extra,days}}
 function payroll(date){let md=monthData(date),gross=state.gross+md.extra,sgkBase=Math.min(gross,state.sgkCeiling),sgk=sgkBase*state.sgkRate/100,unemp=sgkBase*state.unempRate/100,taxBase=Math.max(0,gross-sgk-unemp),income=Math.max(0,taxBase*state.taxRate/100-(state.minExempt?state.incomeExempt:0)),stamp=Math.max(0,gross*state.stampRate/100-(state.minExempt?state.stampExempt:0)),ded=sgk+unemp+income+stamp+state.otherDed;return {...md,grossTotal:gross,sgk,unemp,taxBase,income,stamp,ded,net:gross-ded}}
+
+const TAX2026=[{limit:190000,rate:15},{limit:400000,rate:20},{limit:1500000,rate:27},{limit:5300000,rate:35},{limit:Infinity,rate:40}];
+function taxDue2026(base){
+ let remaining=Math.max(0,Number(base)||0),previous=0,tax=0;
+ for(const band of TAX2026){const width=Math.min(remaining,band.limit-previous);if(width>0)tax+=width*band.rate/100;remaining-=width;previous=band.limit;if(remaining<=0)break;}
+ return tax;
+}
+function bracket2026(base){for(const b of TAX2026)if(base<=b.limit)return b.rate;return 40}
+function payrollMonthSettings(key){if(!state.payrollMonths)state.payrollMonths={};if(!state.payrollMonths[key])state.payrollMonths[key]={};return state.payrollMonths[key]}
+function annualPayroll2026(){
+ let cumulative=0,minimumCumulative=0,rows=[];
+ for(let month=0;month<12;month++){
+  const date=new Date(2026,month,1),key=`2026-${String(month+1).padStart(2,'0')}`,custom=payrollMonthSettings(key),md=monthData(date);
+  const baseGross=Number(custom.gross??state.gross)||0,extra=md.extra,gross=baseGross+extra;
+  const sgkBase=Math.min(gross,Number(state.sgkCeiling)||Infinity),sgk=sgkBase*(Number(state.sgkRate)||0)/100,unemp=sgkBase*(Number(state.unempRate)||0)/100;
+  const taxBase=Math.max(0,gross-sgk-unemp),previous=cumulative;cumulative+=taxBase;
+  const rawTax=taxDue2026(cumulative)-taxDue2026(previous);
+  const minGross=33030,minBase=Math.max(0,minGross*(1-(Number(state.sgkRate)||0)/100-(Number(state.unempRate)||0)/100));
+  const minPrevious=minimumCumulative;minimumCumulative+=minBase;
+  const minExemption=state.minExempt?Math.max(0,taxDue2026(minimumCumulative)-taxDue2026(minPrevious)):0;
+  const income=Math.max(0,rawTax-minExemption),stampGross=Math.max(0,gross*(Number(state.stampRate)||0)/100);
+  const stampExempt=state.minExempt?minGross*(Number(state.stampRate)||0)/100:0,stamp=Math.max(0,stampGross-stampExempt);
+  const other=Math.max(0,Number(state.otherDed)||0),ded=sgk+unemp+income+stamp+other,net=gross-ded;
+  rows.push({key,label:date.toLocaleDateString('tr-TR',{month:'long'}),gross,baseGross,extra,sgk,unemp,taxBase,cumulative,rate:bracket2026(cumulative),income,stamp,other,ded,net,actual:custom});
+ }
+ return rows;
+}
+function annualInput(key,field,label,value){
+ return `<div><label class="smalltext" style="display:block;margin:4px 0 2px">${label}</label><input class="input" type="number" min="0" step="0.01" value="${value??''}" placeholder="—" onchange="setAnnualValue('${key}','${field}',this.value)" style="width:100%;min-height:34px;padding:5px 8px;font-size:13px"></div>`;
+}
+function setAnnualValue(key,field,value){
+ const obj=payrollMonthSettings(key);
+ if(value===''||value===null)delete obj[field];else obj[field]=Math.max(0,Number(value)||0);
+ dbSet().then(()=>renderAnnualPayroll());
+}
+function renderAnnualPayroll(){
+ const rows=annualPayroll2026(),sum=k=>rows.reduce((a,r)=>a+r[k],0),last=rows[11];
+ annualNet.textContent=money(sum('net'));annualGross.textContent=money(sum('gross'));annualDed.textContent=money(sum('ded'));annualBase.textContent=money(last.cumulative);annualBracket.textContent='%'+last.rate;
+ annualTaxTable.innerHTML=`<div class="tax-inline">${TAX2026.map(b=>`<span>${b.limit===Infinity?'Üzeri':money(b.limit)} · %${b.rate}</span>`).join('')}</div>`;
+ annualMonths.innerHTML=`<div class="annual-list-head"><span>Dönem</span><span>Brüt</span><span>Net</span><span></span></div>`+rows.map(r=>{
+  const a=r.actual||{},hasActual=a.actualNet!==undefined&&a.actualNet!=='',diff=hasActual?Number(a.actualNet)-r.net:null;
+  return `<details class="annual-row"><summary><span class="annual-period">${r.label}</span><span class="annual-gross">${money(r.gross)}</span><strong class="annual-net">${money(r.net)}</strong><span class="annual-chevron">⌄</span></summary>
+  <div class="annual-expanded">
+   <div class="annual-fields">
+    ${annualInput(r.key,'gross','Aylık brüt maaş',r.baseGross)}
+    <div><label class="smalltext">Ek kazanç</label><div class="annual-read">${money(r.extra)}</div></div>
+   </div>
+   <div class="annual-breakdown">
+    <span>SGK ${money(r.sgk)}</span><span>İşsizlik ${money(r.unemp)}</span><span>Gelir vergisi ${money(r.income)}</span><span>Damga ${money(r.stamp)}</span>
+   </div>
+   <div class="annual-subline">Kümülatif matrah <b>${money(r.cumulative)}</b><span>Vergi dilimi <b>%${r.rate}</b></span></div>
+   <details class="annual-compare"><summary>Gerçek bordroyla karşılaştır <span>⌄</span></summary>
+    <div class="annual-fields">
+     ${annualInput(r.key,'actualNet','Gerçek net',a.actualNet)}
+     ${annualInput(r.key,'actualSgk','Gerçek SGK',a.actualSgk)}
+     ${annualInput(r.key,'actualUnemp','Gerçek işsizlik',a.actualUnemp)}
+     ${annualInput(r.key,'actualIncome','Gerçek gelir vergisi',a.actualIncome)}
+     ${annualInput(r.key,'actualStamp','Gerçek damga vergisi',a.actualStamp)}
+     ${annualInput(r.key,'actualOther','Diğer kesintiler',a.actualOther)}
+    </div>
+    ${hasActual?`<div class="annual-subline"><b>Net farkı</b><strong class="${diff>=0?'green':'danger'}">${money(diff)}</strong></div>`:'<div class="smalltext" style="margin-top:5px">Gerçek neti girince fark görünür.</div>'}
+   </details>
+  </div></details>`;
+ }).join('');
+}
+
 function save(){dbSet();renderAll();if(!cloudApplying&&cloudSession)scheduleCloudSave()}
 
 function cloudMessage(m,err=false){const e=document.getElementById('cloudStatus');if(e){e.textContent=m;e.style.color=err?'#ff8b8b':'';}}
@@ -174,7 +282,7 @@ async function restoreCloudSession(){
  }catch(e){cloudApplying=false;cloudMessage('Bulut bağlantısı bekleniyor: '+e.message,true);}
 }
 
-function go(id,el){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.navbtn').forEach(x=>x.classList.toggle('active',x.dataset.screen===id));if(id==='calendar')renderCalendar();if(id==='reports')renderReports();window.scrollTo(0,0)}
+function go(id,el){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.navbtn').forEach(x=>x.classList.toggle('active',x.dataset.screen===id));if(id==='calendar')renderCalendar();if(id==='reports')renderReports();if(id==='annualPayroll')renderAnnualPayroll();window.scrollTo(0,0)}
 function setWidget(mode){let wide=mode==='wide';wideWidget.style.display=wide?'block':'none';compactWidget.style.display=wide?'none':'block';wideBtn.classList.toggle('active',wide);compactBtn.classList.toggle('active',!wide)}
 let calendarChanging=false;
 let calendarGesture=null;
@@ -326,7 +434,7 @@ async function clearPersonalData(){
  renderDayRecords();
  alert('Maaş ve ikramiye tutarları, tüm mesai kayıtları ve geçmiş otomatik primler silindi. Takvim ve vardiya ayarların korundu.');
 }
-function renderAll(){renderHome();renderCalendar();renderReports();renderSettings()}
+function renderAll(){renderHome();renderCalendar();renderReports();renderSettings();if(document.getElementById('annualPayroll')?.classList.contains('active'))renderAnnualPayroll()}
 let calMonthEl;
 async function init(){document.getElementById('reportMonthPicker').addEventListener('change',e=>chooseReportMonth(e.target.value));await openDB();state={...defaults,...(await dbGet()||{})};calMonthEl=document.getElementById('calMonth');let today=new Date();selected=today;calMonth=new Date(today.getFullYear(),today.getMonth(),1);bindSettings();renderAll();await restoreCloudSession();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});function net(){netDot.classList.toggle('off',!navigator.onLine);netText.textContent=navigator.onLine?'Çevrim içi':'Çevrim dışı'};window.addEventListener('online',net);window.addEventListener('offline',net);net()}
 init();
