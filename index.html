@@ -126,8 +126,8 @@ let cloudSession=null, cloudApplying=false, cloudTimer=null, cloudBusy=false;
 const DB='maasim-db', STORE='state'; let state, db, selected=new Date(), calMonth=new Date(new Date().getFullYear(),new Date().getMonth(),1), reportMonth=new Date(new Date().getFullYear(),new Date().getMonth(),1);
 const defaults={gross:0,taxRate:15,sgkRate:14,unempRate:1,stampRate:.759,sgkCeiling:297270,incomeExempt:0,stampExempt:0,minExempt:true,minWage2026:33030,otherDed:0,nightRate:20,night4:0,night8:0,bonusAmount:0,bonusStart:'',autoNight:true,nightAsOvertime:false,fixedHolidays:true,anchorDate:'2026-12-21',records:[],holidays:[],autoPremiumSkips:[],payrollMonths:{}};
 function openDB(){return new Promise((res,rej)=>{let r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore(STORE);r.onsuccess=()=>{db=r.result;res()};r.onerror=()=>rej(r.error)})}
-function dbGet(){return new Promise(res=>{let r=db.transaction(STORE).objectStore(STORE).get('app');r.onsuccess=()=>res(r.result||null);r.onerror=()=>res(null)})}
-function dbSet(){return new Promise(res=>{let t=db.transaction(STORE,'readwrite');t.objectStore(STORE).put(state,'app');t.oncomplete=()=>res();t.onerror=()=>res()})}
+function dbGet(){if(!db)return Promise.resolve(null);return new Promise(res=>{let r=db.transaction(STORE).objectStore(STORE).get('app');r.onsuccess=()=>res(r.result||null);r.onerror=()=>res(null)})}
+function dbSet(){if(!db)return Promise.resolve();return new Promise(res=>{let t=db.transaction(STORE,'readwrite');t.objectStore(STORE).put(state,'app');t.oncomplete=()=>res();t.onerror=()=>res()})}
 const money=n=>'₺'+(Number(n)||0).toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2});
 const num=id=>Number(document.getElementById(id).value)||0;
 const iso=d=>{let x=new Date(d);return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`};
@@ -180,7 +180,7 @@ function calculateAnnualPayroll(){
  return rows;
 }
 function payroll(date){const rows=calculateAnnualPayroll(),key=iso(new Date(date.getFullYear(),date.getMonth(),1)).slice(0,7);if(date.getFullYear()===2026)return rows[date.getMonth()];const md=monthData(date);return {...md,grossTotal:state.gross+md.extra,sgk:0,unemp:0,taxBase:0,income:0,stamp:0,ded:0,net:state.gross+md.extra,taxRate:0};}
-function save(){dbSet();renderAll();if(!cloudApplying&&cloudSession)scheduleCloudSave()}
+function save(){if(!db){cloudMessage('Cihaz depolaması açılamadı. Kayıtlar kaydedilmiyor; Safari site verilerini silme.',true);return;}dbSet();renderAll();if(!cloudApplying&&cloudSession)scheduleCloudSave()}
 
 function cloudMessage(m,err=false){const e=document.getElementById('cloudStatus');if(e){e.textContent=m;e.style.color=err?'#ff8b8b':'';}}
 async function cloudAuth(path,body){
@@ -401,7 +401,27 @@ async function clearPersonalData(){
 }
 function renderAll(){renderHome();renderCalendar();renderReports();renderSettings();if(document.getElementById('annualPayroll').classList.contains('active'))renderAnnualPayroll()}
 let calMonthEl;
-async function init(){document.getElementById('reportMonthPicker').addEventListener('change',e=>chooseReportMonth(e.target.value));await openDB();state={...defaults,...(await dbGet()||{})};state.payrollMonths=state.payrollMonths||{};calMonthEl=document.getElementById('calMonth');let today=new Date();selected=today;calMonth=new Date(today.getFullYear(),today.getMonth(),1);bindSettings();renderAll();await restoreCloudSession();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});function net(){netDot.classList.toggle('off',!navigator.onLine);netText.textContent=navigator.onLine?'Çevrim içi':'Çevrim dışı'};window.addEventListener('online',net);window.addEventListener('offline',net);net()}
-init();
+async function init(){
+ document.getElementById('reportMonthPicker').addEventListener('change',e=>chooseReportMonth(e.target.value));
+ let storageError=null;
+ try{await openDB();}catch(e){storageError=e;}
+ state={...defaults,...(await dbGet()||{})};
+ state.payrollMonths=state.payrollMonths||{};
+ calMonthEl=document.getElementById('calMonth');
+ let today=new Date();selected=today;calMonth=new Date(today.getFullYear(),today.getMonth(),1);
+ bindSettings();renderAll();
+ if(storageError){cloudMessage('Cihaz depolaması açılamadı. Eski kayıtlarına erişilemiyor; lütfen site verilerini silme. ('+(storageError.message||'Depolama hatası')+')',true);}
+ try{await restoreCloudSession();}catch(e){cloudMessage('Bulut bağlantısı bekleniyor: '+e.message,true);}
+ if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('Service worker:',e));
+ function net(){netDot.classList.toggle('off',!navigator.onLine);netText.textContent=navigator.onLine?'Çevrim içi':'Çevrim dışı';}
+ window.addEventListener('online',net);window.addEventListener('offline',net);net();
+}
+init().catch(e=>{
+ console.error('Maaşım açılış hatası:',e);
+ const box=document.createElement('div');
+ box.style.cssText='margin:24px;padding:18px;border:1px solid #ff7285;border-radius:14px;background:#10172f;color:#f4f6ff;font:14px/1.5 -apple-system,BlinkMacSystemFont, sans-serif';
+ box.textContent='Uygulama açılırken hata oluştu: '+(e&&e.message?e.message:'Bilinmeyen hata')+'. Kayıtlarını korumak için site verilerini silme. Bu ekranın görüntüsünü destek için paylaşabilirsin.';
+ document.body.appendChild(box);
+});
 </script>
 </body></html>
