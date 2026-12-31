@@ -1,13 +1,13 @@
-MAAŞIM – 2026 BRÜTTEN NETE YILLIK BORDRO
+MAAŞIM – 2026 YILLIK BORDRO YENİ TASARIM
 
-GitHub deposunun ana dizinindeki mevcut dosyaları bu pakettekilerle değiştir:
-index.html, sw.js, manifest.webmanifest, icon-192.png, icon-512.png, apple-touch-icon.png.
-README.txt isteğe bağlıdır. Diğer dosyaları silme.
+GitHub deposunda ana dizindeki index.html ve sw.js dosyalarını bu pakettekilerle değiştir.
+manifest.webmanifest ve ikon dosyaları aynı projedeki mevcut dosyalarla aynıdır; değiştirmek zorunda değilsin.
+README.txt bilgi amaçlıdır.
 
-Bu paket kullanıcının son yüklediği dosyalar temel alınarak hazırlandı.
-Mevcut IndexedDB veritabanı adı korunmuştur; uygulama kayıtlarını silmez veya sıfırlamaz.
-Raporlar ekranındaki “2026 Yıllık Bordro” düğmesiyle yıllık hesap açılır.
-Aylık brüt tutarı ay bazında değiştirilebilir; mesai, vardiya primleri ve haziran/aralık ikramiyesi mevcut kayıtlardan alınır.
-2026 ücret gelir vergisi tarifesi kümülatif matraha artan oranlı uygulanır.
-Gerçek bordro neti ve kesintileri aylık olarak girilip fark görülebilir.
-Bu ekran tahmini bordro hesabıdır; işveren bordro uygulamaları ve mevzuat ayrıntıları farklı sonuç verebilir.
+Tasarım:
+- Yıllık brüt/net/kesinti toplamları üstte.
+- Ocak-Aralık tüm aylar tek ekranda, Aralık en üstte.
+- Her ay brüt, net ve kesinti tek satırda.
+- Ay satırına dokununca o ayın hesaplama ayrıntıları ve gerçek bordro karşılaştırması açılır.
+- Aralık ilk açılışta genişletilmiş görünür.
+Mevcut uygulama kayıt yapısı ve bordro hesaplama fonksiyonları korunmuştur.

@@ -25,38 +25,59 @@ h2{font-size:21px;margin:0 0 16px;letter-spacing:-.5px}h3{font-size:16px;margin:
 @media(min-width:600px){.wrap{padding:26px}.day{min-height:95px}.day .earned{font-size:11px}.bottom{bottom:0}}
 
 
-/* Minimal compact annual payroll rows */
+
+/* 2026 annual payroll dashboard */
 #annualPayroll{font-size:12px}
-#annualPayroll h2{font-size:16px!important}
-#annualPayroll .card{padding:10px!important;margin:7px 0!important;border-radius:12px}
-#annualPayroll .amount{font-size:23px!important;line-height:1.15}
-#annualPayroll .smalltext{font-size:10px;line-height:1.3}
-#annualPayroll .mini{padding:6px!important;min-width:0}
-#annualPayroll .mini small{font-size:9px}
-#annualPayroll .mini strong{font-size:11px}
-#annualPayroll .tax-inline{display:flex;gap:4px;overflow-x:auto;white-space:nowrap;margin-top:5px}
-#annualPayroll .tax-inline span{font-size:9px;padding:3px 5px;border-radius:5px;background:rgba(255,255,255,.06)}
-#annualPayroll .annual-list-head,#annualPayroll .annual-row>summary{display:grid;grid-template-columns:62px minmax(0,1fr) minmax(0,1fr) 13px;align-items:center;gap:6px}
-#annualPayroll .annual-list-head{padding:7px 8px;color:var(--muted,#9aa6c5);font-size:9px;font-weight:700;border-bottom:1px solid rgba(255,255,255,.15)}
-#annualPayroll .annual-row{border-bottom:1px solid rgba(255,255,255,.10)}
-#annualPayroll .annual-row>summary{list-style:none;cursor:pointer;padding:9px 8px;min-height:37px}
-#annualPayroll .annual-row>summary::-webkit-details-marker{display:none}
-#annualPayroll .annual-period{font-size:11px;font-weight:700;text-transform:capitalize}
-#annualPayroll .annual-gross{font-size:10px;color:var(--muted,#aab4cf);text-align:right}
-#annualPayroll .annual-net{font-size:11px;text-align:right;color:var(--green,#65f58b)}
-#annualPayroll .annual-chevron{text-align:right;font-size:13px;opacity:.65;transition:transform .15s}
-#annualPayroll .annual-row[open] .annual-chevron{transform:rotate(180deg)}
-#annualPayroll .annual-expanded{padding:7px 8px 10px;background:rgba(255,255,255,.025);border-top:1px solid rgba(255,255,255,.08)}
-#annualPayroll .annual-fields{display:grid;grid-template-columns:1fr 1fr;gap:5px 8px}
-#annualPayroll .annual-fields label{display:block;margin:3px 0 2px!important;font-size:9px!important}
-#annualPayroll .annual-fields .input{height:31px!important;min-height:31px!important;padding:4px 7px!important;font-size:11px!important}
-#annualPayroll .annual-read{height:31px;padding:7px;border-radius:8px;background:rgba(255,255,255,.05);font-size:10px}
-#annualPayroll .annual-breakdown{display:flex;flex-wrap:wrap;gap:4px 9px;margin-top:7px;font-size:9px;color:var(--muted,#aab4cf)}
-#annualPayroll .annual-subline{display:flex;justify-content:space-between;gap:8px;margin-top:6px;font-size:9px;color:var(--muted,#aab4cf)}
-#annualPayroll .annual-subline b{color:var(--text,#fff);font-weight:600}
-#annualPayroll .annual-compare{margin-top:8px;border-top:1px solid rgba(255,255,255,.08);padding-top:6px}
-#annualPayroll .annual-compare>summary{font-size:10px;list-style:none;cursor:pointer;display:flex;justify-content:space-between}
-#annualPayroll .annual-compare>summary::-webkit-details-marker{display:none}
+#annualPayroll .annual-titlebar{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+#annualPayroll .annual-titlebar h2{font-size:17px;margin:2px 0 0}
+#annualPayroll .annual-year{margin-left:auto;padding:6px 13px;border-radius:22px;color:#72f5b1;background:rgba(54,226,159,.13);border:1px solid rgba(54,226,159,.45);font-weight:800}
+#annualPayroll .annual-total-card{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding:15px 7px;margin-bottom:16px;border-radius:19px;background:linear-gradient(120deg,rgba(25,42,91,.95),rgba(38,27,91,.95));border:1px solid rgba(92,91,236,.7);box-shadow:inset 0 0 20px rgba(53,105,223,.10)}
+#annualPayroll .annual-total-item{min-width:0;text-align:center;padding:3px 5px}
+#annualPayroll .annual-total-item+.annual-total-item{border-left:1px solid rgba(170,184,255,.35)}
+#annualPayroll .annual-total-item span{display:block;color:#c4ccef;font-size:10px;margin-bottom:6px}
+#annualPayroll .annual-total-item strong{display:block;font-size:clamp(11px,3.2vw,16px);font-weight:800;color:#fff;white-space:nowrap}
+#annualPayroll .annual-total-item:nth-child(2) strong{color:#6af2a2}
+#annualPayroll .annual-month-table{border:1px solid rgba(100,105,223,.25);border-radius:16px;overflow:hidden;background:rgba(18,27,66,.45)}
+#annualPayroll .annual-table-head,#annualPayroll .annual-month-row>summary{display:grid;grid-template-columns:minmax(55px,1.05fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) 12px;gap:4px;align-items:center}
+#annualPayroll .annual-table-head{padding:9px 8px;background:rgba(111,119,194,.10);color:#9eabd6;font-size:9px;font-weight:800}
+#annualPayroll .annual-table-head span:not(:first-child){text-align:right}
+#annualPayroll .annual-month-row{border-top:1px solid rgba(125,139,220,.15)}
+#annualPayroll .annual-month-row>summary{padding:11px 8px;min-height:43px;list-style:none;cursor:pointer}
+#annualPayroll .annual-month-row>summary::-webkit-details-marker{display:none}
+#annualPayroll .annual-month-row:nth-child(even)>summary{background:rgba(255,255,255,.025)}
+#annualPayroll .annual-month-row[open]>summary{background:linear-gradient(90deg,rgba(46,229,151,.14),rgba(65,65,160,.18));box-shadow:inset 3px 0 #5af1a0}
+#annualPayroll .annual-month-name{display:flex;align-items:center;gap:6px;min-width:0}
+#annualPayroll .annual-month-name b{font-size:10px;text-transform:capitalize;white-space:nowrap}
+#annualPayroll .annual-dot{width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:#4e9df7}
+#annualPayroll .annual-month-row:nth-child(3n)>summary .annual-dot{background:#8061f5}
+#annualPayroll .annual-month-row[open] .annual-dot{background:#60f4a2;box-shadow:0 0 8px rgba(96,244,162,.5)}
+#annualPayroll .annual-month-gross,#annualPayroll .annual-month-net,#annualPayroll .annual-month-ded{font-size:9px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+#annualPayroll .annual-month-net{font-weight:800;color:#75f2aa}
+#annualPayroll .annual-month-arrow{text-align:right;font-size:13px;color:#c5cff8;transition:transform .15s}
+#annualPayroll .annual-month-row[open] .annual-month-arrow{transform:rotate(180deg)}
+#annualPayroll .annual-month-detail{padding:10px;background:rgba(7,13,35,.55);border-top:1px solid rgba(108,122,210,.18)}
+#annualPayroll .annual-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#annualPayroll .annual-detail-grid label{display:block;font-size:9px;margin:3px 0!important;color:#9da9d1}
+#annualPayroll .annual-detail-grid input{height:32px;min-height:32px;padding:5px 7px;font-size:11px}
+#annualPayroll .annual-value{height:32px;padding:8px 7px;border-radius:8px;background:rgba(255,255,255,.06);font-size:10px}
+#annualPayroll .annual-deduction-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:9px}
+#annualPayroll .annual-deduction-grid span{display:flex;justify-content:space-between;gap:5px;padding:6px 7px;border-radius:7px;background:rgba(255,255,255,.045);font-size:9px;color:#aeb9dc}
+#annualPayroll .annual-deduction-grid b{color:#fff;font-weight:600;white-space:nowrap}
+#annualPayroll .annual-mat-line{display:flex;justify-content:space-between;gap:8px;margin-top:8px;font-size:9px;color:#aeb9dc}
+#annualPayroll .annual-mat-line b{color:#fff}
+#annualPayroll .annual-real-pay{margin-top:9px;padding-top:8px;border-top:1px solid rgba(255,255,255,.09)}
+#annualPayroll .annual-real-pay>summary{font-size:10px;list-style:none;display:flex;justify-content:space-between;cursor:pointer}
+#annualPayroll .annual-real-pay>summary::-webkit-details-marker{display:none}
+#annualPayroll .annual-footnote{display:flex;gap:10px;align-items:center;margin-top:14px;padding:12px;border-radius:15px;background:linear-gradient(120deg,rgba(25,42,91,.9),rgba(38,27,91,.9));border:1px solid rgba(76,191,183,.45);font-size:10px;color:#d7def8;line-height:1.4}
+#annualPayroll .annual-footnote strong{font-size:12px;color:#65f0a4;white-space:nowrap}
+#annualPayroll .annual-tax-card{margin-top:10px;padding:11px;border:1px solid rgba(111,119,194,.25);border-radius:12px;background:rgba(18,27,66,.4)}
+#annualPayroll .annual-tax-card>summary{list-style:none;display:flex;justify-content:space-between;font-size:11px;font-weight:700;cursor:pointer}
+#annualPayroll .annual-tax-card>summary::-webkit-details-marker{display:none}
+#annualPayroll .tax-inline{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+#annualPayroll .tax-inline span{font-size:9px;padding:5px 7px;border-radius:7px;background:rgba(255,255,255,.06)}
+#annualPayroll .annual-tax-extra{margin-top:8px;font-size:10px;color:#aeb9dc;line-height:1.6}
+#annualPayroll .annual-tax-extra b{color:#fff}
+@media(max-width:370px){#annualPayroll .annual-table-head,#annualPayroll .annual-month-row>summary{grid-template-columns:minmax(48px,.95fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) 10px;gap:3px}#annualPayroll .annual-month-gross,#annualPayroll .annual-month-net,#annualPayroll .annual-month-ded{font-size:8px}#annualPayroll .annual-month-name b{font-size:9px}}
 </style>
 </head>
 <body>
@@ -102,11 +123,18 @@ h2{font-size:21px;margin:0 0 16px;letter-spacing:-.5px}h3{font-size:16px;margin:
 
 
 <section class="screen" id="annualPayroll">
-<div class="row" style="align-items:center;gap:10px"><button class="btn" onclick="go('reports')">‹ Raporlar</button><div><div class="eyebrow">BRÜTTEN NETE</div><h2 style="margin:4px 0 0">2026 Yıllık Bordro</h2></div></div>
-<div class="card"><div class="smalltext">2026 TAHMİNİ YILLIK NET</div><div class="amount green" id="annualNet">₺0</div><div class="two"><div class="mini"><small>Yıllık brüt toplam</small><strong id="annualGross">₺0</strong></div><div class="mini"><small>Toplam kesinti</small><strong id="annualDed">₺0</strong></div></div><div class="divider"></div><div class="two"><div class="mini"><small>Yıl sonu kümülatif vergi matrahı</small><strong id="annualBase">₺0</strong></div><div class="mini"><small>Aralık vergi dilimi</small><strong id="annualBracket">%15</strong></div></div></div>
-<div class="card"><h2>2026 gelir vergisi tarifesi</h2><div class="smalltext">Ücret gelirleri için kümülatif matrah üzerinden artan oranlı hesaplanır. Üst dilime yalnızca sınırı aşan tutar girer.</div><div id="annualTaxTable" class="smalltext" style="margin-top:12px"></div></div>
-<div class="card"><h2>Aylık bordro</h2><div class="smalltext">Brüt maaş başlangıçta Ayarlar’daki tutardan alınır. İstersen her ay ayrı değiştirebilirsin. Mesai, otomatik vardiya primleri ve haziran/aralık ikramiyesi mevcut kayıtlardan otomatik eklenir.</div><div id="annualMonths"></div></div>
-<div class="card"><h2>Bordro karşılaştırması</h2><div class="smalltext">Aylık kartlarda gerçek bordrodaki net ve kesinti tutarlarını girerek tahminle farkı görebilirsin. Boş bıraktığın alanlar karşılaştırmaya katılmaz.</div></div>
+<div class="annual-titlebar"><button class="btn" onclick="go('reports')">‹</button><div><div class="eyebrow">BRÜTTEN NETE</div><h2>2026 Yıllık Bordro</h2></div><span class="annual-year">2026</span></div>
+<div class="annual-total-card">
+ <div class="annual-total-item"><span>Toplam Brüt</span><strong id="annualGross">₺0</strong></div>
+ <div class="annual-total-item"><span>Toplam Net</span><strong id="annualNet">₺0</strong></div>
+ <div class="annual-total-item"><span>Toplam Kesinti</span><strong id="annualDed">₺0</strong></div>
+</div>
+<div class="annual-month-table">
+ <div class="annual-table-head"><span>Dönem</span><span>Brüt</span><span>Net</span><span>Kesinti</span><span></span></div>
+ <div id="annualMonths"></div>
+</div>
+<div class="annual-footnote"><strong>Bilgi</strong><span>Tablodaki tutarlar 2026 yılı için tahmini hesaplamalara göre oluşturulmuştur. Gerçek bordro ve işveren uygulamalarıyla farklılık gösterebilir.</span></div>
+<details class="annual-tax-card"><summary>2026 gelir vergisi tarifesi <span>⌄</span></summary><div class="smalltext">Ücret gelirlerinde kümülatif vergi matrahına artan oranlı uygulanır. Üst dilime yalnızca sınırı aşan tutar girer.</div><div id="annualTaxTable"></div><div class="annual-tax-extra">Yıl sonu kümülatif matrah: <b id="annualBase">₺0</b><br>Aralık vergi dilimi: <b id="annualBracket">%15</b></div></details>
 </section>
 <section class="screen" id="settings">
 <div class="eyebrow">KİŞİSELLEŞTİR</div><h2 style="margin-top:5px">Ayarlar</h2>
@@ -203,30 +231,30 @@ function renderAnnualPayroll(){
  const rows=annualPayroll2026(),sum=k=>rows.reduce((a,r)=>a+r[k],0),last=rows[11];
  annualNet.textContent=money(sum('net'));annualGross.textContent=money(sum('gross'));annualDed.textContent=money(sum('ded'));annualBase.textContent=money(last.cumulative);annualBracket.textContent='%'+last.rate;
  annualTaxTable.innerHTML=`<div class="tax-inline">${TAX2026.map(b=>`<span>${b.limit===Infinity?'Üzeri':money(b.limit)} · %${b.rate}</span>`).join('')}</div>`;
- annualMonths.innerHTML=`<div class="annual-list-head"><span>Dönem</span><span>Brüt</span><span>Net</span><span></span></div>`+rows.map(r=>{
+ annualMonths.innerHTML=rows.slice().reverse().map((r,index)=>{
   const a=r.actual||{},hasActual=a.actualNet!==undefined&&a.actualNet!=='',diff=hasActual?Number(a.actualNet)-r.net:null;
-  return `<details class="annual-row"><summary><span class="annual-period">${r.label}</span><span class="annual-gross">${money(r.gross)}</span><strong class="annual-net">${money(r.net)}</strong><span class="annual-chevron">⌄</span></summary>
-  <div class="annual-expanded">
-   <div class="annual-fields">
-    ${annualInput(r.key,'gross','Aylık brüt maaş',r.baseGross)}
-    <div><label class="smalltext">Ek kazanç</label><div class="annual-read">${money(r.extra)}</div></div>
-   </div>
-   <div class="annual-breakdown">
-    <span>SGK ${money(r.sgk)}</span><span>İşsizlik ${money(r.unemp)}</span><span>Gelir vergisi ${money(r.income)}</span><span>Damga ${money(r.stamp)}</span>
-   </div>
-   <div class="annual-subline">Kümülatif matrah <b>${money(r.cumulative)}</b><span>Vergi dilimi <b>%${r.rate}</b></span></div>
-   <details class="annual-compare"><summary>Gerçek bordroyla karşılaştır <span>⌄</span></summary>
-    <div class="annual-fields">
-     ${annualInput(r.key,'actualNet','Gerçek net',a.actualNet)}
-     ${annualInput(r.key,'actualSgk','Gerçek SGK',a.actualSgk)}
-     ${annualInput(r.key,'actualUnemp','Gerçek işsizlik',a.actualUnemp)}
-     ${annualInput(r.key,'actualIncome','Gerçek gelir vergisi',a.actualIncome)}
-     ${annualInput(r.key,'actualStamp','Gerçek damga vergisi',a.actualStamp)}
-     ${annualInput(r.key,'actualOther','Diğer kesintiler',a.actualOther)}
+  return `<details class="annual-month-row" ${index===0?'open':''}><summary><span class="annual-month-name"><i class="annual-dot ${index===0?'active':''}"></i><b>${r.label}</b></span><span class="annual-month-gross">${money(r.gross)}</span><strong class="annual-month-net">${money(r.net)}</strong><span class="annual-month-ded">${money(r.ded)}</span><span class="annual-month-arrow">⌄</span></summary>
+   <div class="annual-month-detail">
+    <div class="annual-detail-grid">
+     ${annualInput(r.key,'gross','Aylık brüt maaş',r.baseGross)}
+     <div><label class="smalltext">Ek kazanç</label><div class="annual-value">${money(r.extra)}</div></div>
     </div>
-    ${hasActual?`<div class="annual-subline"><b>Net farkı</b><strong class="${diff>=0?'green':'danger'}">${money(diff)}</strong></div>`:'<div class="smalltext" style="margin-top:5px">Gerçek neti girince fark görünür.</div>'}
-   </details>
-  </div></details>`;
+    <div class="annual-deduction-grid">
+     <span>SGK işçi <b>${money(r.sgk)}</b></span><span>İşsizlik <b>${money(r.unemp)}</b></span><span>Gelir vergisi <b>${money(r.income)}</b></span><span>Damga vergisi <b>${money(r.stamp)}</b></span>
+    </div>
+    <div class="annual-mat-line"><span>Kümülatif vergi matrahı <b>${money(r.cumulative)}</b></span><span>Dilim <b>%${r.rate}</b></span></div>
+    <details class="annual-real-pay"><summary>Gerçek bordroyla karşılaştır <span>⌄</span></summary>
+     <div class="annual-detail-grid">
+      ${annualInput(r.key,'actualNet','Gerçek net',a.actualNet)}
+      ${annualInput(r.key,'actualSgk','Gerçek SGK',a.actualSgk)}
+      ${annualInput(r.key,'actualUnemp','Gerçek işsizlik',a.actualUnemp)}
+      ${annualInput(r.key,'actualIncome','Gerçek gelir vergisi',a.actualIncome)}
+      ${annualInput(r.key,'actualStamp','Gerçek damga vergisi',a.actualStamp)}
+      ${annualInput(r.key,'actualOther','Diğer kesintiler',a.actualOther)}
+     </div>
+     ${hasActual?`<div class="annual-mat-line"><b>Net farkı</b><strong class="${diff>=0?'green':'danger'}">${money(diff)}</strong></div>`:'<div class="smalltext" style="margin-top:6px">Gerçek neti girince fark görünür.</div>'}
+    </details>
+   </div></details>`;
  }).join('');
 }
 
