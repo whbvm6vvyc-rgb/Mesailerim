@@ -87,12 +87,12 @@ h2{font-size:21px;margin:0 0 16px;letter-spacing:-.5px}h3{font-size:16px;margin:
 <section class="screen active" id="home">
 <div class="widget-toggle"><div class="seg" style="width:210px"><button id="wideBtn" class="active" onclick="setWidget('wide')">Geniş</button><button id="compactBtn" onclick="setWidget('compact')">Kompakt</button></div></div>
 <div class="card hero" id="wideWidget">
-<div class="eyebrow">BU AY KAZANILAN</div><div class="big" id="earnedHero">₺0,00</div><div style="color:#dbe6ff">Tahmini net · Brüt <span id="grossHero">₺0</span></div>
+<div class="eyebrow" id="earnedMonthLabel">OCAK AYINDA KAZANILAN</div><div class="big" id="earnedHero">₺0,00</div><div style="color:#dbe6ff">Tahmini net · Brüt <span id="grossHero">₺0</span></div>
 <div class="mini-grid">
 <div class="mini"><small>Bugün</small><strong id="todayShift">—</strong></div><div class="mini"><small>Sonraki · <span id="nextDate">—</span></small><strong id="nextShift">—</strong></div>
 <div class="mini"><small>Bu ay mesai</small><strong id="homeOt">0 saat</strong></div><div class="mini"><small>Bu ay gece primi</small><strong id="homeNight">₺0</strong></div>
 </div></div>
-<div class="card" id="compactWidget" style="display:none;padding:16px"><div class="row"><div><div class="eyebrow">BU AY KAZANILAN</div><div class="amount green" id="compactEarned">₺0</div></div><div style="text-align:right"><div class="muted">Brüt maaş</div><strong id="compactGross">₺0</strong></div></div><div class="divider"></div><div class="row"><span id="compactShift">Bugün: —</span><strong id="compactOt">0 saat mesai</strong></div></div>
+<div class="card" id="compactWidget" style="display:none;padding:16px"><div class="row"><div><div class="eyebrow" id="compactEarnedMonthLabel">OCAK AYINDA KAZANILAN</div><div class="amount green" id="compactEarned">₺0</div></div><div style="text-align:right"><div class="muted">Brüt maaş</div><strong id="compactGross">₺0</strong></div></div><div class="divider"></div><div class="row"><span id="compactShift">Bugün: —</span><strong id="compactOt">0 saat mesai</strong></div></div>
 <div class="card" style="border-color:#28664d;background:linear-gradient(145deg,#201b50,#111b3d)"><div class="eyebrow">ELE GEÇECEK TUTAR</div><div class="amount" id="takeHome">₺0,00</div><div class="muted">Tahmini net · <span id="taxRateLabel">%20</span> gelir vergisi dilimi</div><div class="divider"></div>
 <div class="row"><span class="muted">Brüt maaş</span><strong id="grossLine">₺0</strong></div><div class="row" style="margin-top:12px"><span class="muted">Toplam mesai kazancı</span><strong class="green" id="otLine">₺0</strong></div><div class="row" style="margin-top:12px"><span class="muted">Toplam gece primi</span><strong class="green" id="nightLine">₺0</strong></div><div class="row" style="margin-top:12px"><span class="muted">6 aylık ikramiye</span><strong class="green" id="homeBonus">₺0</strong></div><div class="divider"></div><div class="row"><strong>Tahmini toplam kazanç (brüt)</strong><strong id="grossTotal">₺0</strong></div><div class="row" style="margin-top:12px"><span class="muted">Bordro kesintileri</span><strong style="color:#ff8194" id="deductionLine">−₺0</strong></div></div>
 <div class="card"><div class="row"><h2>Bu ayın özeti</h2><span class="muted" id="homeMonth"></span></div><div class="two"><div class="mini"><small>Mesai saati</small><strong id="sumHours">0 saat</strong></div><div class="mini"><small>Mesai kaydı</small><strong id="sumRecords">0 kayıt</strong></div></div><div class="notice">Takvimdeki vardiyalar otomatik gösterilir. Mesailer otomatik eklenmez; yalnızca senin eklediğin kayıtlar hesaplanır.</div></div>
@@ -110,7 +110,7 @@ h2{font-size:21px;margin:0 0 16px;letter-spacing:-.5px}h3{font-size:16px;margin:
 </section>
 
 <section class="screen" id="reports">
-<div class="row" style="align-items:center;flex-wrap:wrap"><div><div class="eyebrow">KAZANÇ ANALİZİ</div><h2 style="margin-top:5px">Raporlar</h2></div><div class="row" style="gap:7px"><button class="btn primary" onclick="go('annualPayroll')">2027 Yıllık Bordro ↗</button><button class="btn" aria-label="Önceki ay"  onclick="setReportMonth(-1)">‹</button><input id="reportMonthPicker" class="input small" type="month" aria-label="Rapor ayı seç" style="width:155px;min-height:42px;padding:8px"><button class="btn" aria-label="Sonraki ay" onclick="setReportMonth(1)">›</button><button class="btn" onclick="setReportMonth(0)">Bu ay</button></div></div>
+<div class="row" style="align-items:center;flex-wrap:wrap"><div><div class="eyebrow">KAZANÇ ANALİZİ</div><h2 style="margin-top:5px">Raporlar</h2></div><div class="row" style="gap:7px"><button class="btn primary" onclick="go('annualPayroll')">2026 Yıllık Bordro ↗</button><button class="btn" aria-label="Önceki ay"  onclick="setReportMonth(-1)">‹</button><input id="reportMonthPicker" class="input small" type="month" aria-label="Rapor ayı seç" style="width:155px;min-height:42px;padding:8px"><button class="btn" aria-label="Sonraki ay" onclick="setReportMonth(1)">›</button><button class="btn" onclick="setReportMonth(0)">Bu ay</button></div></div>
 <div class="card"><div class="smalltext">TAHMİNİ NET KAZANÇ</div><div class="amount green" id="reportNet">₺0</div><div class="two"><div class="mini"><small>Brüt toplam</small><strong id="reportGross">₺0</strong></div><div class="mini"><small>Toplam kesinti</small><strong id="reportDed">₺0</strong></div></div></div>
 <div class="card"><h2>Mesai dökümü</h2><div class="lineitem"><i class="bar" style="background:#347ff0"></i><div style="flex:1"><strong>%180 mesai</strong><div class="smalltext" id="rep180h">Hafta içi ve cumartesi · 0 saat</div></div><strong id="rep180">₺0</strong></div>
 <div class="lineitem"><i class="bar" style="background:#8d52f5"></i><div style="flex:1"><strong>%240 mesai</strong><div class="smalltext" id="rep240h">Pazar ve resmî tatil · 0 saat</div></div><strong id="rep240">₺0</strong></div>
@@ -123,7 +123,7 @@ h2{font-size:21px;margin:0 0 16px;letter-spacing:-.5px}h3{font-size:16px;margin:
 
 
 <section class="screen" id="annualPayroll">
-<div class="annual-titlebar"><button class="btn" onclick="go('reports')">‹</button><div><div class="eyebrow">BRÜTTEN NETE</div><h2>2027 Yıllık Bordro</h2></div><span class="annual-year">2027</span></div>
+<div class="annual-titlebar"><button class="btn" onclick="go('reports')">‹</button><div><div class="eyebrow">BRÜTTEN NETE</div><h2>2026 Yıllık Bordro</h2></div><span class="annual-year">2026</span></div>
 <div class="annual-total-card">
  <div class="annual-total-item"><span>Toplam Brüt</span><strong id="annualGross">₺0</strong></div>
  <div class="annual-total-item"><span>Toplam Net</span><strong id="annualNet">₺0</strong></div>
@@ -133,8 +133,8 @@ h2{font-size:21px;margin:0 0 16px;letter-spacing:-.5px}h3{font-size:16px;margin:
  <div class="annual-table-head"><span>Dönem</span><span>Brüt</span><span>Net</span><span>Kesinti</span><span></span></div>
  <div id="annualMonths"></div>
 </div>
-<div class="annual-footnote"><strong>Bilgi</strong><span>Tablodaki tutarlar 2027 yılı ücret gelirleri tarifesi ve 2027 asgari ücret istisnasına göre tahmini hesaplanmıştır. Gerçek bordro ve işveren uygulamalarıyla farklılık gösterebilir.</span></div>
-<details class="annual-tax-card"><summary>2027 ücret gelirleri vergi tarifesi <span>⌄</span></summary><div class="smalltext">Ücret gelirlerinde kümülatif vergi matrahına artan oranlı uygulanır. Üst dilime yalnızca sınırı aşan tutar girer.</div><div id="annualTaxTable"></div><div class="annual-tax-extra">Yıl sonu kümülatif matrah: <b id="annualBase">₺0</b><br>Aralık vergi dilimi: <b id="annualBracket">%15</b></div></details>
+<div class="annual-footnote"><strong>Bilgi</strong><span>Tablodaki tutarlar 2026 yılı için tahmini hesaplamalara göre oluşturulmuştur. Gerçek bordro ve işveren uygulamalarıyla farklılık gösterebilir.</span></div>
+<details class="annual-tax-card"><summary>2026 gelir vergisi tarifesi <span>⌄</span></summary><div class="smalltext">Ücret gelirlerinde kümülatif vergi matrahına artan oranlı uygulanır. Üst dilime yalnızca sınırı aşan tutar girer.</div><div id="annualTaxTable"></div><div class="annual-tax-extra">Yıl sonu kümülatif matrah: <b id="annualBase">₺0</b><br>Aralık vergi dilimi: <b id="annualBracket">%15</b></div></details>
 </section>
 <section class="screen" id="settings">
 <div class="eyebrow">KİŞİSELLEŞTİR</div><h2 style="margin-top:5px">Ayarlar</h2>
@@ -200,30 +200,22 @@ function taxDue2026(base){
  return tax;
 }
 function bracket2026(base){for(const b of TAX2026)if(base<=b.limit)return b.rate;return 40}
-// 2027 ücret gelirleri tarifesi: 240.000 / 500.000 / 1.900.000 / 6.700.000 TL
-const TAX2027=[{limit:240000,rate:15},{limit:500000,rate:20},{limit:1900000,rate:27},{limit:6700000,rate:35},{limit:Infinity,rate:40}];
-function taxDue2027(base){
- let remaining=Math.max(0,Number(base)||0),previous=0,tax=0;
- for(const band of TAX2027){const width=Math.min(remaining,band.limit-previous);if(width>0)tax+=width*band.rate/100;remaining-=width;previous=band.limit;if(remaining<=0)break;}
- return tax;
-}
-function bracket2027(base){for(const b of TAX2027)if(base<=b.limit)return b.rate;return 40}
 function payrollMonthSettings(key){if(!state.payrollMonths)state.payrollMonths={};if(!state.payrollMonths[key])state.payrollMonths[key]={};return state.payrollMonths[key]}
-function annualPayroll2027(){
+function annualPayroll2026(){
  let cumulative=0,minimumCumulative=0,rows=[];
  for(let month=0;month<12;month++){
-  const date=new Date(2027,month,1),key=`2027-${String(month+1).padStart(2,'0')}`,custom=payrollMonthSettings(key),md=monthData(date);
+  const date=new Date(2026,month,1),key=`2026-${String(month+1).padStart(2,'0')}`,custom=payrollMonthSettings(key),md=monthData(date);
   const baseGross=Number(custom.gross??state.gross)||0,extra=md.extra,gross=baseGross+extra;
-  const sgkCeiling=386694,sgkBase=Math.min(gross,sgkCeiling),sgk=sgkBase*(Number(state.sgkRate)||0)/100,unemp=sgkBase*(Number(state.unempRate)||0)/100;
+  const sgkBase=Math.min(gross,Number(state.sgkCeiling)||Infinity),sgk=sgkBase*(Number(state.sgkRate)||0)/100,unemp=sgkBase*(Number(state.unempRate)||0)/100;
   const taxBase=Math.max(0,gross-sgk-unemp),previous=cumulative;cumulative+=taxBase;
-  const rawTax=taxDue2027(cumulative)-taxDue2027(previous);
-  const minGross=42966,minBase=Math.max(0,minGross*(1-(Number(state.sgkRate)||0)/100-(Number(state.unempRate)||0)/100));
+  const rawTax=taxDue2026(cumulative)-taxDue2026(previous);
+  const minGross=33030,minBase=Math.max(0,minGross*(1-(Number(state.sgkRate)||0)/100-(Number(state.unempRate)||0)/100));
   const minPrevious=minimumCumulative;minimumCumulative+=minBase;
-  const minExemption=state.minExempt?Math.max(0,taxDue2027(minimumCumulative)-taxDue2027(minPrevious)):0;
+  const minExemption=state.minExempt?Math.max(0,taxDue2026(minimumCumulative)-taxDue2026(minPrevious)):0;
   const income=Math.max(0,rawTax-minExemption),stampGross=Math.max(0,gross*(Number(state.stampRate)||0)/100);
   const stampExempt=state.minExempt?minGross*(Number(state.stampRate)||0)/100:0,stamp=Math.max(0,stampGross-stampExempt);
   const other=Math.max(0,Number(state.otherDed)||0),ded=sgk+unemp+income+stamp+other,net=gross-ded;
-  rows.push({key,label:date.toLocaleDateString('tr-TR',{month:'long'}),gross,baseGross,extra,sgk,unemp,taxBase,cumulative,rate:bracket2027(cumulative),income,stamp,other,ded,net,actual:custom});
+  rows.push({key,label:date.toLocaleDateString('tr-TR',{month:'long'}),gross,baseGross,extra,sgk,unemp,taxBase,cumulative,rate:bracket2026(cumulative),income,stamp,other,ded,net,actual:custom});
  }
  return rows;
 }
@@ -236,10 +228,10 @@ function setAnnualValue(key,field,value){
  dbSet().then(()=>renderAnnualPayroll());
 }
 function renderAnnualPayroll(){
- const rows=annualPayroll2027(),sum=k=>rows.reduce((a,r)=>a+r[k],0),last=rows[11];
+ const rows=annualPayroll2026(),sum=k=>rows.reduce((a,r)=>a+r[k],0),last=rows[11];
  annualNet.textContent=money(sum('net'));annualGross.textContent=money(sum('gross'));annualDed.textContent=money(sum('ded'));annualBase.textContent=money(last.cumulative);annualBracket.textContent='%'+last.rate;
- annualTaxTable.innerHTML=`<div class="tax-inline">${TAX2027.map(b=>`<span>${b.limit===Infinity?'Üzeri':money(b.limit)} · %${b.rate}</span>`).join('')}</div>`;
- annualMonths.innerHTML=rows.slice().reverse().map((r,index)=>{
+ annualTaxTable.innerHTML=`<div class="tax-inline">${TAX2026.map(b=>`<span>${b.limit===Infinity?'Üzeri':money(b.limit)} · %${b.rate}</span>`).join('')}</div>`;
+ annualMonths.innerHTML=rows.map((r,index)=>{
   const a=r.actual||{},hasActual=a.actualNet!==undefined&&a.actualNet!=='',diff=hasActual?Number(a.actualNet)-r.net:null;
   return `<details class="annual-month-row" ${index===0?'open':''}><summary><span class="annual-month-name"><i class="annual-dot ${index===0?'active':''}"></i><b>${r.label}</b></span><span class="annual-month-gross">${money(r.gross)}</span><strong class="annual-month-net">${money(r.net)}</strong><span class="annual-month-ded">${money(r.ded)}</span><span class="annual-month-arrow">⌄</span></summary>
    <div class="annual-month-detail">
@@ -419,7 +411,7 @@ function addOvertime(hours,type){let date=iso(selected),r={id:crypto.randomUUID?
 function renderDayRecords(){let el=document.getElementById('dayRecords'),date=iso(selected),rs=recordsFor(date),auto=autoPremiumInfo(selected),html=rs.map(r=>`<div class="lineitem"><div style="flex:1"><strong>${r.type==='night'?'Gece mesaisi':'Normal mesai'} · ${String(r.hours).replace('.',',')} saat</strong><div class="smalltext">${r.type==='night'?'Gece primi':'%'+(isRest(parse(r.date))?240:180)+' mesai'} · ${money(recordPay(r))}</div></div><strong>${money(recordPay(r))}</strong><button class="btn danger" onclick="deleteRecord('${r.id}')">Sil</button></div>`).join('');if(auto)html+=`<div class="lineitem"><i class="bar" style="background:${auto.type==='evening'?'#ffad45':'#b477ff'}"></i><div style="flex:1"><strong>${auto.label}</strong><div class="smalltext">Otomatik · ${auto.type==='evening'?'4 saat karşılığı':'8 saat karşılığı'}</div></div><strong>${money(auto.amount)}</strong><button class="btn danger" onclick="removeAutoPremium('${date}')">Sil</button></div>`;else if((state.autoPremiumSkips||[]).includes(date))html+=`<div class="lineitem"><div style="flex:1"><strong>Otomatik vardiya primi kaldırıldı</strong><div class="smalltext">İşe gitmediğin gün için prim eklenmiyor.</div></div><button class="btn bluebtn" onclick="restoreAutoPremium('${date}')">Geri ekle</button></div>`;el.innerHTML=html||'<div class="empty">Bu güne ait mesai veya otomatik prim yok.</div>'}
 function addCustomOvertime(){let h=Number(document.getElementById('customHours').value);if(!Number.isFinite(h)||h<=0){alert('Lütfen 0’dan büyük bir mesai süresi gir.');return}addOvertime(h,'normal');document.getElementById('customHours').value=''}
 function deleteRecord(id){state.records=state.records.filter(r=>r.id!==id);save();renderCalendar();selectDay(iso(selected),false)}
-function renderHome(){let now=new Date(),p=payroll(now),today=shiftFor(now),next=new Date(now);next.setDate(next.getDate()+1);document.getElementById('todayLabel').textContent=now.toLocaleDateString('tr-TR',{day:'numeric',month:'long',weekday:'long'}).toLocaleUpperCase('tr-TR');earnedHero.textContent=money(p.net);grossHero.textContent=money(state.gross);todayShift.textContent=now.getDay()===0?'Tatil':today;nextDate.textContent=next.toLocaleDateString('tr-TR',{day:'numeric',month:'short'}).toLocaleUpperCase('tr-TR');nextShift.textContent=next.getDay()===0?'Tatil':shiftFor(next);homeOt.textContent=(p.h180+p.h240+p.hNight).toLocaleString('tr-TR')+' saat';homeNight.textContent=money(p.auto+p.pNight);takeHome.textContent=money(p.net);taxRateLabel.textContent='%'+state.taxRate;grossLine.textContent=money(state.gross);otLine.textContent=money(p.p180+p.p240+p.pNight);nightLine.textContent=money(p.auto);document.getElementById('homeBonus').textContent=money(p.bonus);grossTotal.textContent=money(p.grossTotal);deductionLine.textContent='−'+money(p.ded);homeMonth.textContent=now.toLocaleDateString('tr-TR',{month:'long',year:'numeric'});sumHours.textContent=(p.h180+p.h240+p.hNight)+' saat';sumRecords.textContent=p.records.length+' kayıt';compactEarned.textContent=money(p.net);compactGross.textContent=money(state.gross);compactShift.textContent='Bugün: '+(now.getDay()===0?'Tatil':today);compactOt.textContent=homeOt.textContent+' mesai'}
+function renderHome(){let now=new Date(),p=payroll(now),today=shiftFor(now),next=new Date(now);const monthCaption=now.toLocaleDateString('tr-TR',{month:'long'}).toLocaleUpperCase('tr-TR')+' AYINDA KAZANILAN';const wideMonthLabel=document.getElementById('earnedMonthLabel'),compactMonthLabel=document.getElementById('compactEarnedMonthLabel');if(wideMonthLabel)wideMonthLabel.textContent=monthCaption;if(compactMonthLabel)compactMonthLabel.textContent=monthCaption;next.setDate(next.getDate()+1);document.getElementById('todayLabel').textContent=now.toLocaleDateString('tr-TR',{day:'numeric',month:'long',weekday:'long'}).toLocaleUpperCase('tr-TR');earnedHero.textContent=money(p.net);grossHero.textContent=money(state.gross);todayShift.textContent=now.getDay()===0?'Tatil':today;nextDate.textContent=next.toLocaleDateString('tr-TR',{day:'numeric',month:'short'}).toLocaleUpperCase('tr-TR');nextShift.textContent=next.getDay()===0?'Tatil':shiftFor(next);homeOt.textContent=(p.h180+p.h240+p.hNight).toLocaleString('tr-TR')+' saat';homeNight.textContent=money(p.auto+p.pNight);takeHome.textContent=money(p.net);taxRateLabel.textContent='%'+state.taxRate;grossLine.textContent=money(state.gross);otLine.textContent=money(p.p180+p.p240+p.pNight);nightLine.textContent=money(p.auto);document.getElementById('homeBonus').textContent=money(p.bonus);grossTotal.textContent=money(p.grossTotal);deductionLine.textContent='−'+money(p.ded);homeMonth.textContent=now.toLocaleDateString('tr-TR',{month:'long',year:'numeric'});sumHours.textContent=(p.h180+p.h240+p.hNight)+' saat';sumRecords.textContent=p.records.length+' kayıt';compactEarned.textContent=money(p.net);compactGross.textContent=money(state.gross);compactShift.textContent='Bugün: '+(now.getDay()===0?'Tatil':today);compactOt.textContent=homeOt.textContent+' mesai'}
 function setReportMonth(n){if(n===0){let now=new Date();reportMonth=new Date(now.getFullYear(),now.getMonth(),1)}else reportMonth=new Date(reportMonth.getFullYear(),reportMonth.getMonth()+n,1);renderReports()}
 function chooseReportMonth(value){if(!value)return;let parts=value.split('-').map(Number);reportMonth=new Date(parts[0],parts[1]-1,1);renderReports()}
 function renderReports(){let d=new Date(reportMonth.getFullYear(),reportMonth.getMonth(),1);let picker=document.getElementById('reportMonthPicker');if(picker)picker.value=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;let p=payroll(d);reportNet.textContent=money(p.net);reportGross.textContent=money(p.grossTotal);reportDed.textContent=money(p.ded);rep180.textContent=money(p.p180);rep240.textContent=money(p.p240);repNight.textContent=money(p.pNight);repShiftPremiumPay.textContent=money(p.autoEvening+p.autoNight);repShiftPremiumDays.textContent=`Akşam + gece otomatik primleri · ${p.autoDays} gün`;rep180h.textContent=`Hafta içi ve cumartesi · ${p.h180} saat`;rep240h.textContent=`Pazar ve resmî tatil · ${p.h240} saat`;repNightH.textContent=`Manuel kayıt · ${p.hNight} saat`;repExtra.textContent=money(p.extra);repBonus.textContent=money(p.bonus);deductionBreakdown.innerHTML=[['SGK işçi payı',p.sgk],['İşsizlik sigortası',p.unemp],['Gelir vergisi',p.income],['Damga vergisi',p.stamp],['Diğer kesintiler',state.otherDed]].map(x=>`<div class="row" style="margin:12px 0"><span class="muted">${x[0]}</span><strong>${money(x[1])}</strong></div>`).join('');let chart=document.getElementById('dailyChart'),empty=document.getElementById('chartEmpty'),days={};p.records.forEach(r=>days[r.date]=(days[r.date]||0)+recordPay(r));if(p.bonus){let bonusDay=iso(new Date(d.getFullYear(),d.getMonth(),1));days[bonusDay]=(days[bonusDay]||0)+p.bonus}let y=d.getFullYear(),m=d.getMonth();for(let i=1;i<=new Date(y,m+1,0).getDate();i++){let dt=new Date(y,m,i),v=(days[iso(dt)]||0)+autoNightFor(dt);if(v)days[iso(dt)]=v}let vals=Object.entries(days).sort((a,b)=>a[0].localeCompare(b[0]));chart.innerHTML=vals.map(([s,v])=>`<div class="chartcol"><div class="chartbar" style="height:${Math.max(5,v/Math.max(...vals.map(x=>x[1]))*85)}px"></div><small>${parse(s).getDate()}</small></div>`).join('');chart.style.display=vals.length?'flex':'none';empty.style.display=vals.length?'none':'block'}
